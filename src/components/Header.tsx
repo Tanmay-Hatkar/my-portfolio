@@ -12,7 +12,7 @@ const links = [
 export default function Header() {
   return (
     <header
-      className="sticky top-0 z-40 bg-night text-night-text"
+      className="top-0 z-40 sm:sticky bg-night text-night-text"
       style={{ viewTransitionName: "site-header" }}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:px-8 sm:py-3">

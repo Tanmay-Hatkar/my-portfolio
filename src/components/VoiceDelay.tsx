@@ -25,7 +25,7 @@ export default function VoiceDelay() {
           onClick={() => setRun((r) => r + 1)}
           className="min-h-11 shrink-0 rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-transform active:scale-95"
         >
-          Play
+          Replay
         </button>
       </div>
       <p className="mt-2 text-[0.95rem] text-muted">

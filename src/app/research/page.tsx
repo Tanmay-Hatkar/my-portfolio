@@ -31,7 +31,7 @@ export default function Research() {
         <div>
           <h2 className="text-3xl font-bold">First, learn one place well</h2>
           <p className="mt-4 text-lg leading-relaxed">
-            I trained three sizes of a model called SegFormer on 701 images of British streets. The largest reached 82.4%
+            I trained three sizes of a model called SegFormer on CamVid, a set of 701 images of British streets. The largest reached 82.4%
             mIoU, which measures how closely the predicted shapes overlap the real ones.
           </p>
         </div>
@@ -64,7 +64,7 @@ export default function Research() {
       <section className="reveal mt-24">
         <h2 className="text-3xl font-bold">A small gain overall, a large one for walls</h2>
         <p className="mt-4 max-w-prose text-lg leading-relaxed">
-          Overall accuracy rose only from 52.08% to 53.42% mIoU. Walls improved far more, from 49.5% to 64.8%. The time saved
+          Overall mIoU rose only from 52.08% to 53.42%. Walls improved far more, from 49.5% to 64.8%. The time saved
           matters more than the headline score. Drag to compare the two models on the same German road.
         </p>
         <div className="mt-8">

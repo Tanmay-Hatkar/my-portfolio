@@ -8,13 +8,11 @@ export default function Experience() {
       <h2 className="text-3xl font-bold sm:text-4xl">Experience</h2>
       <div className="mt-12 grid gap-20 sm:gap-24">
         {experience.map((job, i) => (
-          <article key={job.role + job.dates} className="reveal grid items-start gap-7 lg:grid-cols-2 lg:gap-14">
-            <div
-              className={`overflow-hidden rounded-2xl ${job.visual === "street" ? "" : "lg:*:min-h-[24rem]"} ${i % 2 ? "" : "lg:order-2"}`}
-            >
-              <JobVisual visual={job.visual} />
-            </div>
-            <div className="lg:pt-8">
+          <article
+            key={job.role + job.dates}
+            className="reveal grid items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0"
+          >
+            <div className={`lg:row-start-1 lg:pt-8 ${i % 2 ? "lg:col-start-2" : "lg:col-start-1"}`}>
               <h3 className="text-2xl leading-tight font-bold sm:text-3xl">{job.role}</h3>
               <p className="mt-2 text-muted">
                 <span className="font-semibold text-ink">{job.company}</span>
@@ -22,29 +20,44 @@ export default function Experience() {
                 {job.dates}
               </p>
               <p className="mt-5 max-w-prose text-lg leading-relaxed">{job.summary}</p>
+              <p className="mt-4 max-w-prose text-muted">
+                <span className="font-semibold text-ink">Tools:</span> {job.tools}
+              </p>
+            </div>
+            <div
+              className={`overflow-hidden rounded-2xl lg:row-span-2 lg:row-start-1 ${job.visual === "street" ? "" : "lg:*:min-h-[24rem]"} ${i % 2 ? "lg:col-start-1" : "lg:col-start-2"}`}
+            >
+              <JobVisual visual={job.visual} />
+            </div>
+            <div className={`lg:row-start-2 lg:pt-5 ${i % 2 ? "lg:col-start-2" : "lg:col-start-1"}`}>
               {job.link && (
-                <p className="mt-5">
+                <p>
                   <Link href={job.link.href} className="link">
                     {job.link.label}
                   </Link>
                 </p>
               )}
-              <details className="more mt-4">
+              <details className="more mt-3">
                 <summary className="inline-flex min-h-11 items-center gap-2.5 font-semibold transition-colors hover:text-blue">
-                  <svg viewBox="0 0 24 24" className="h-7 w-7 rounded-full bg-ink p-1.5 text-white" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-7 w-7 rounded-full bg-ink p-1.5 text-white"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                   <span className="when-closed">More details</span>
                   <span className="when-open">Fewer details</span>
                 </summary>
-                <ul className="max-w-prose list-disc space-y-3 pt-4 pl-5 leading-relaxed marker:text-blue">
+                <ul className="max-w-prose list-disc space-y-3 pt-3 pb-1 pl-5 leading-relaxed marker:text-blue">
                   {job.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <p className="mt-4 max-w-prose pb-1 text-muted">
-                  <span className="font-semibold text-ink">Tools:</span> {job.tools}
-                </p>
               </details>
             </div>
           </article>

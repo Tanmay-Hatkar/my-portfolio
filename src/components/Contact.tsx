@@ -18,7 +18,7 @@ export default function Contact() {
         <div>
           <h2 className="text-3xl leading-tight font-bold sm:text-5xl">Have a model you&apos;re not sure about?</h2>
           <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted">
-            I&apos;m happy to talk about ML and AI evaluation roles, or a problem you&apos;re stuck on.
+            I&apos;m happy to talk about ML, LLM and AI evaluation roles, or a problem you&apos;re stuck on.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={`mailto:${personal.email}`} className="btn gap-2 bg-blue text-white">

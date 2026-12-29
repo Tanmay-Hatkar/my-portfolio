@@ -85,12 +85,12 @@ export default function PlantError() {
         {fault ? (
           <div key={picked} className="verdict">
             <div className="grid grid-cols-2 gap-3">
-              <Verdict label="Judge at first" caught={fault.first} />
-              <Verdict label="After my fixes" caught />
+              <Verdict label={fault.note === "names" ? "Spanish, at first" : "At first"} caught={fault.first} />
+              <Verdict label={fault.note === "names" ? "Spanish, after my fixes" : "After my fixes"} caught />
             </div>
             {fault.note === "names" ? (
               <div className="mt-4">
-                <p>Still weak in Mandarin, where it missed 6 of 8:</p>
+                <p>In Mandarin, it still misses 6 of 8:</p>
                 <p className="mt-2 flex gap-1.5" role="img" aria-label="6 missed, 2 caught">
                   {Array.from({ length: 8 }, (_, i) => (
                     <span key={i} className={`h-4 flex-1 rounded ${i < 6 ? "bg-red" : "bg-green"}`} />
@@ -103,7 +103,7 @@ export default function PlantError() {
           </div>
         ) : (
           <p className="text-muted">
-            Every decision relied on this judge&apos;s scores, so I damaged good translations on purpose to see what it would let
+            We were about to rely on this judge&apos;s scores, so I damaged good translations on purpose to see what it would let
             through. Pick an error to try it.
           </p>
         )}
