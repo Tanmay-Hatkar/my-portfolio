@@ -53,7 +53,7 @@ function Output({ round, reveal }: { round: Round; reveal: boolean }) {
   return (
     <>
       {before}
-      <span className="underline decoration-[#ff7a6b] decoration-wavy decoration-2 underline-offset-8">{round.clue}</span>
+      <span className="underline decoration-coral decoration-wavy decoration-2 underline-offset-8">{round.clue}</span>
       {after}
     </>
   );
@@ -97,7 +97,7 @@ export default function SpotTheError() {
           </p>
         </div>
 
-        <div className="min-h-[27rem] rounded-2xl bg-[#1b2646] p-6 sm:p-9" aria-live="polite">
+        <div className="min-h-[27rem] rounded-2xl bg-raise p-6 sm:p-9" aria-live="polite">
           {finished ? (
             <div className="verdict">
               <p className="font-display text-6xl font-bold">
@@ -116,7 +116,7 @@ export default function SpotTheError() {
                 {rounds.map((r, i) => (
                   <span
                     key={r.source}
-                    className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= index ? "bg-white" : "bg-[#3a4770]"}`}
+                    className={`h-1.5 flex-1 rounded-full transition-colors duration-500 ${i <= index ? "bg-white" : "bg-edge"}`}
                   />
                 ))}
               </div>
@@ -132,7 +132,7 @@ export default function SpotTheError() {
                   <button type="button" onClick={() => pick(false)} className="btn bg-white text-night">
                     Looks fine
                   </button>
-                  <button type="button" onClick={() => pick(true)} className="btn bg-[#ff7a6b] text-night">
+                  <button type="button" onClick={() => pick(true)} className="btn bg-coral text-night">
                     There&apos;s an error
                   </button>
                 </div>

@@ -18,13 +18,15 @@ export default function FaultField() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
+    const look = getComputedStyle(canvas);
+    const coral = look.getPropertyValue("--coral");
+    const marksRgb = look.getPropertyValue("--mark-rgb");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let marks: Mark[] = [];
     let w = 0;
     let h = 0;
     let frame = 0;
     let visible = false;
-    let doneAt = 0;
     let pointer: { x: number; y: number } | null = null;
     const lens = { x: 0, y: 0 };
 
@@ -47,15 +49,20 @@ export default function FaultField() {
           left--;
         }
       }
-      doneAt = 0;
       setFound(0);
     };
 
     const draw = (now: number) => {
-      const target = pointer ?? {
-        x: w / 2 + Math.sin(now / 2600) * w * 0.4,
-        y: h / 2 + Math.sin(now / 1700 + 1) * h * 0.38,
-      };
+      // One catch as a demonstration, then the lens waits for the visitor.
+      const shownOne = marks.some((m) => m.found);
+      const target =
+        pointer ??
+        (shownOne
+          ? lens
+          : {
+              x: w / 2 + Math.sin(now / 2600) * w * 0.4,
+              y: h / 2 + Math.sin(now / 1700 + 1) * h * 0.38,
+            });
       lens.x += (target.x - lens.x) * 0.12;
       lens.y += (target.y - lens.y) * 0.12;
 
@@ -76,7 +83,7 @@ export default function FaultField() {
         const shown = m.found > 0 || (still && m.bad);
         const s = 4.5 * (1 + near * 0.75);
         const dir = m.bad ? -1 : 1;
-        ctx.strokeStyle = shown ? "#ff7a6b" : `rgba(163,178,222,${0.3 + near * 0.7})`;
+        ctx.strokeStyle = shown ? coral : `rgba(${marksRgb},${0.3 + near * 0.7})`;
         ctx.lineWidth = shown ? 2.4 : 1.6 + near * 0.6;
         ctx.beginPath();
         ctx.moveTo(m.x - s * dir, m.y);
@@ -101,8 +108,6 @@ export default function FaultField() {
       }
 
       if (fresh) setFound(total);
-      if (total === Math.min(FAULTS, marks.length) && !doneAt) doneAt = now;
-      if (doneAt && now - doneAt > 4000) plant();
       if (visible && !still) frame = requestAnimationFrame(draw);
     };
 
@@ -155,7 +160,11 @@ export default function FaultField() {
     <figure>
       <canvas ref={canvasRef} aria-hidden="true" className="h-60 w-full touch-pan-y sm:h-80 lg:h-[26rem]" />
       <figcaption className="mt-3 flex justify-between gap-4 text-sm text-night-muted">
-        <span>I planted {FAULTS} backwards checks. Move the lens to catch them.</span>
+        <span aria-live="polite">
+          {found === 0 && `I planted ${FAULTS} backwards checks in here.`}
+          {found > 0 && found < FAULTS && "Your turn: move the lens to catch the rest."}
+          {found === FAULTS && "You caught every one. This is what I do with AI."}
+        </span>
         <span className="shrink-0 font-semibold text-night-text tabular-nums">
           {found} of {FAULTS}
         </span>

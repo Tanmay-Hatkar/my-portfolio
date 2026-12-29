@@ -48,7 +48,7 @@ export default async function CasePage({ params }: Props) {
           {study.facts.map((f) => (
             <div key={f.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 max-w-64 text-muted">{f.label}</dt>
-              <dd className="font-display text-5xl font-bold tracking-tight text-blue">{f.value}</dd>
+              <dd className="font-display text-5xl font-bold tracking-tight text-accent">{f.value}</dd>
             </div>
           ))}
         </dl>
@@ -109,7 +109,7 @@ export default async function CasePage({ params }: Props) {
       <div className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
         <p className="pt-12 text-muted">Read next</p>
         <Link href={`/work/${next.slug}`} className="group mt-1 inline-block">
-          <span className="font-display text-3xl font-bold tracking-tight transition-colors group-hover:text-blue sm:text-4xl">
+          <span className="font-display text-3xl font-bold tracking-tight transition-colors group-hover:text-accent sm:text-4xl">
             {next.name}
           </span>
         </Link>

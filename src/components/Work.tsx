@@ -7,8 +7,8 @@ const projects = caseStudies.filter((c) => !experience.some((job) => job.feature
 
 export default function Work() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-28">
-      <h2 className="text-3xl font-bold sm:text-4xl">Personal projects</h2>
+    <section id="projects" className="mx-auto max-w-6xl px-5 pt-24 sm:px-8 sm:pt-32">
+      <h2 className="border-t-2 border-ink pt-8 sm:pt-10 text-4xl font-bold sm:text-6xl">Personal projects</h2>
       <div className="mt-12 grid gap-20 sm:gap-28">
         {projects.map((c, i) => (
           <article key={c.slug} className="reveal grid items-center gap-8 lg:grid-cols-2 lg:gap-14">

@@ -9,10 +9,10 @@ const vars = (v: Record<string, string>) => v as CSSProperties;
 
 /** Each highlighted word in the request becomes the setting of the same colour. */
 const settings = [
-  { word: "500", name: "Rows", value: "500", tone: "#ffd98a" },
-  { word: "English", name: "From", value: "English", tone: "#bcd0ff" },
-  { word: "French", name: "To", value: "French", tone: "#f9c3bb" },
-  { word: "OPUS", name: "Dataset", value: "OPUS", tone: "#bfe6d1" },
+  { word: "500", name: "Rows", value: "500", tone: "var(--tone-1)" },
+  { word: "English", name: "From", value: "English", tone: "var(--tone-2)" },
+  { word: "French", name: "To", value: "French", tone: "var(--tone-3)" },
+  { word: "OPUS", name: "Dataset", value: "OPUS", tone: "var(--tone-4)" },
 ];
 
 function Word({ i }: { i: number }) {
@@ -25,7 +25,7 @@ function Word({ i }: { i: number }) {
 
 function SpeedVisual() {
   return (
-    <InView className="grid h-full content-center gap-4 bg-[#fbe9c6] p-5 sm:p-8">
+    <InView className="grid h-full content-center gap-4 bg-wash p-5 sm:p-8">
       <div className="rounded-xl bg-card p-5">
         <p className="font-semibold">You type a sentence. It sets up the data job.</p>
         <p className="mt-3 text-lg leading-relaxed">
@@ -59,20 +59,20 @@ function DatabaseVisual() {
       <p className="font-semibold">{title}</p>
       <div className="mt-3 grid gap-1.5" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-[#f0a02c]" : read(i) ? "bg-[#5b3fa0]" : "bg-[#cfc2ea]"}`} />
+          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-green" : read(i) ? "bg-accent" : "bg-unread"}`} />
         ))}
       </div>
       <p className="mt-3 text-[0.95rem] leading-snug">{caption}</p>
     </div>
   );
   return (
-    <div className="grid h-full content-center gap-6 bg-[#e6def5] p-6 sm:p-8">
+    <div className="grid h-full content-center gap-6 bg-wash p-6 sm:p-8">
       <div className="grid grid-cols-2 gap-5 sm:gap-8">
-        {column("Without an index", () => true, "Reads row after row to find the one you need")}
+        {column("No index", () => true, "Reads row after row to find the one you need")}
         {column("With an index", () => false, "Goes straight to it")}
       </div>
-      <p className="text-lg">
-        <span className="font-display text-4xl font-bold tracking-tight">35%</span> less database resource use
+      <p className="text-lg leading-snug">
+        Adding missing indexes and rewriting repeated queries cut database resource use by <strong>35%</strong>.
       </p>
     </div>
   );

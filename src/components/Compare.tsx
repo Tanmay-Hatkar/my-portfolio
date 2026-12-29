@@ -23,7 +23,7 @@ export default function Compare({
   const tag = "absolute top-3 rounded-md bg-night/85 px-2.5 py-1 text-sm text-white";
 
   return (
-    <div className="relative overflow-hidden rounded-2xl has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue">
+    <div className="relative overflow-hidden rounded-2xl has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent">
       <Image src={right.src} alt={right.label} width={width} height={height} className="h-auto w-full" />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - at}% 0 0)` }}>
         <Image src={left.src} alt={left.label} width={width} height={height} className="h-full w-full" />

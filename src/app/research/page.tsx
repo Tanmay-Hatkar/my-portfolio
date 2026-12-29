@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 const runs = [
-  { label: "Starting from scratch", epochs: 18, tone: "bg-[#9aa6c8]" },
-  { label: "Reusing the UK model", epochs: 7, tone: "bg-blue" },
+  { label: "Starting from scratch", epochs: 18, tone: "bg-unread" },
+  { label: "Reusing the UK model", epochs: 7, tone: "bg-accent" },
 ];
 
 export default function Research() {
@@ -31,7 +31,7 @@ export default function Research() {
         <div>
           <h2 className="text-3xl font-bold">First, learn one place well</h2>
           <p className="mt-4 text-lg leading-relaxed">
-            I trained three sizes of a model called SegFormer on 701 images of British streets. The largest reached 82.4%
+            I trained three sizes of a model called SegFormer on CamVid, a set of 701 images of British streets. The largest reached 82.4%
             mIoU, which measures how closely the predicted shapes overlap the real ones.
           </p>
         </div>
@@ -50,7 +50,7 @@ export default function Research() {
                 <span>{r.label}</span>
                 <span className="font-semibold tabular-nums">{r.epochs} rounds</span>
               </p>
-              <div className="mt-2 h-5 overflow-hidden rounded-md bg-[#e1e6f1]">
+              <div className="mt-2 h-5 overflow-hidden rounded-md bg-soft">
                 <div
                   className={`bar h-full rounded-md ${r.tone}`}
                   style={{ width: `${(r.epochs / 18) * 100}%`, "--t": `${r.epochs / 7}s` } as CSSProperties}
@@ -64,7 +64,7 @@ export default function Research() {
       <section className="reveal mt-24">
         <h2 className="text-3xl font-bold">A small gain overall, a large one for walls</h2>
         <p className="mt-4 max-w-prose text-lg leading-relaxed">
-          Overall accuracy rose only from 52.08% to 53.42% mIoU. Walls improved far more, from 49.5% to 64.8%. The time saved
+          Overall mIoU rose only from 52.08% to 53.42%. Walls improved far more, from 49.5% to 64.8%. The time saved
           matters more than the headline score. Drag to compare the two models on the same German road.
         </p>
         <div className="mt-8">

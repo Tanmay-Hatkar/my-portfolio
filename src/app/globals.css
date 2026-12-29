@@ -1,17 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f2f4f9;
-  --card: #ffffff;
-  --ink: #121a2f;
-  --muted: #535d78;
-  --line: #d3d9e6;
-  --blue: #2443d8;
-  --red: #cf3529;
-  --green: #1b7450;
-  --night: #0f1730;
-  --night-text: #e9edf8;
-  --night-muted: #a3aeca;
+  --paper: #1c1714;
+  --card: #4b3d33;
+  --ink: #f5ede3;
+  --muted: #cbbdae;
+  --line: #4a3e35;
+  --accent: #f0a552;
+  --red: #ff9a86;
+  --green: #74c394;
+  --night: #14100d;
+  --night-text: #f5ede3;
+  --night-muted: #bfb0a0;
+  --on-accent: #1c1714;
+  --stage: #3a2f27;
+  --wash: #3a2f27;
+  --soft: #5c4b3e;
+  --unread: #75604d;
+  --edge: #574839;
+  --raise: #2a221c;
+  --coral: #ff8a6b;
+  --mark-rgb: 205, 184, 160;
+  --good: #26432f;
+  --good-ink: #a5dfb9;
+  --bad: #5a2a20;
+  --bad-ink: #ffb8a8;
+  --delay: #c9665a;
+  --tone-1: #6b4f1e;
+  --tone-2: #6a4029;
+  --tone-3: #553e58;
+  --tone-4: #31504c;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -21,18 +39,31 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-blue: var(--blue);
+  --color-accent: var(--accent);
   --color-red: var(--red);
   --color-green: var(--green);
   --color-night: var(--night);
   --color-night-text: var(--night-text);
   --color-night-muted: var(--night-muted);
+  --color-on-accent: var(--on-accent);
+  --color-stage: var(--stage);
+  --color-wash: var(--wash);
+  --color-soft: var(--soft);
+  --color-unread: var(--unread);
+  --color-edge: var(--edge);
+  --color-raise: var(--raise);
+  --color-coral: var(--coral);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-delay: var(--delay);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
@@ -63,23 +94,30 @@ p {
 }
 
 ::selection {
-  background: var(--blue);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 :focus-visible {
-  outline: 3px solid #6f8bff;
+  outline: 3px solid #c9761f;
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* Text link whose underline is drawn from the left. */
 .link {
-  color: var(--blue);
+  position: relative;
+  color: var(--accent);
   font-weight: 600;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 2px;
   transition: background-size 0.45s var(--ease);
+}
+/* A finger-sized target without changing the line height. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: -11px 0;
 }
 .link:hover {
   animation: redraw 0.6s var(--ease);
@@ -209,7 +247,7 @@ p {
 }
 @keyframes mark-in {
   from {
-    background-color: #ff7a6b;
+    background-color: var(--coral);
   }
 }
 

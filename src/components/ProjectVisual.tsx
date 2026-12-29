@@ -7,7 +7,7 @@ const css = (vars: Record<string, string>) => vars as CSSProperties;
 
 function JudgeVisual() {
   return (
-    <InView className="@container grid h-full content-center gap-4 bg-[#dfe5fb] p-6 sm:p-8">
+    <InView className="@container grid h-full content-center gap-4 bg-wash p-6 sm:p-8">
       <div className="step rounded-xl bg-card p-5">
         <p className="text-sm text-muted">Asked for Spanish. Got back:</p>
         <p className="mt-1 text-lg font-medium">“The ferry leaves at noon.”</p>
@@ -20,7 +20,7 @@ function JudgeVisual() {
             <span className="strike absolute top-1/2 -left-1 h-1.5 w-[108%] rounded-full bg-red" />
           </p>
         </div>
-        <div className="step rounded-xl bg-ink p-4 @sm:p-5 text-white" style={css({ "--d": "1.9s" })}>
+        <div className="step rounded-xl bg-night p-4 @sm:p-5 text-night-text" style={css({ "--d": "1.9s" })}>
           <p className="text-sm text-night-muted">After the fix</p>
           <p className="font-display mt-1 text-xl leading-tight font-bold @sm:text-3xl @lg:text-4xl">Caught</p>
         </div>
@@ -30,9 +30,9 @@ function JudgeVisual() {
 }
 
 function PhonesVisual() {
-  const shot = "absolute w-[46%] max-w-48 overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink";
+  const shot = "absolute w-[46%] max-w-48 overflow-hidden rounded-[1.6rem] border-[5px] border-edge bg-night";
   return (
-    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-[#fbe3d0]">
+    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-stage">
       {[
         ["chat", "Hyperfocus chat, turning a sentence into a planned task"],
         ["goals", "Hyperfocus weekly goals"],
@@ -48,7 +48,7 @@ function PhonesVisual() {
 
 function SublayerVisual() {
   return (
-    <div className="grid h-full items-center bg-[#cfe3df] p-5 sm:p-8">
+    <div className="grid h-full items-center bg-stage p-5 sm:p-8">
       <div className="relative pb-[8%]">
         <Image
           src="/work/sublayer-home.webp"
@@ -56,7 +56,7 @@ function SublayerVisual() {
           width={2200}
           height={1520}
           sizes="(min-width: 1024px) 900px, 90vw"
-          className="w-[88%] rounded-lg shadow-[0_12px_32px_#0d2b2f33] sm:rounded-xl"
+          className="w-[88%] rounded-lg sm:rounded-xl"
         />
         <Image
           src="/work/sublayer-story.webp"
@@ -64,7 +64,7 @@ function SublayerVisual() {
           width={780}
           height={1584}
           sizes="(min-width: 1024px) 300px, 30vw"
-          className="absolute right-0 bottom-0 w-[27%] rounded-xl border-[3px] border-ink sm:rounded-2xl sm:border-4"
+          className="absolute right-0 bottom-0 w-[27%] rounded-xl border-[3px] border-edge sm:rounded-2xl sm:border-4"
         />
       </div>
     </div>
@@ -72,9 +72,9 @@ function SublayerVisual() {
 }
 
 export function CheckerVisual() {
-  const good = "#cfeadd";
+  const good = "var(--good)";
   return (
-    <InView className="grid h-full content-center bg-[#d8ebe4] p-6 sm:p-10">
+    <InView className="grid h-full content-center bg-wash p-6 sm:p-10">
       <div className="rounded-xl bg-card p-6 sm:p-7">
         <p className="text-sm text-muted">A draft being checked (example)</p>
         <p className="mt-3 text-lg leading-loose font-medium sm:text-xl sm:leading-loose">
@@ -86,7 +86,7 @@ export function CheckerVisual() {
             its weights are open
           </span>
           .{" "}
-          <span className="mark" style={css({ "--tone": "#fbd3ce", "--d": "1.6s" })}>
+          <span className="mark" style={css({ "--tone": "var(--bad)", "--d": "1.6s" })}>
             It is the fastest in its class
           </span>
           .

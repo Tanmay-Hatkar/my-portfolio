@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
     links: [{ label: "Visit sublayer.fyi", href: "https://sublayer.fyi" }],
     facts: [
       { value: "Up to 3", label: "stories drafted and checked each day" },
-      { value: "6 of 7", label: "known mistakes the fact-checker reliably caught" },
+      { value: "6 of 7", label: "known mistakes the fact-checker caught in testing" },
       { value: "0", label: "stories published without a person approving them" },
     ],
     sections: [
@@ -178,16 +178,15 @@ export const experience: Job[] = [
     company: "VoSyn Technologies, Toronto",
     dates: "May 2026 to now",
     summary:
-      "I lead the team building an English–Mandarin translation pipeline. I planted 97 errors to test the AI judge that scores it, and found what it misses.",
+      "I lead the team building an English–Mandarin translation pipeline. Testing its AI judge with planted errors, I found it gave untranslated text 10 out of 10, and fixed that.",
     visual: "judge",
     link: { label: "Read the Supernova story", href: "/work/supernova" },
     points: [
-      "Own the 27-issue roadmap and sprint planning for the Supernova team.",
-      "Built the framework that uses an AI judge to score translations, with held-out test sets and confidence intervals. Testing it with 97 planted errors showed it missed 6 of 8 swapped names into Mandarin.",
-      "Chose the translation model through line-by-line comparisons with human subtitles. Judged quality rose from 9.03 to 9.41 out of 10, at half the token cost.",
-      "Showed that automatic prompt optimization did not hold up on unseen data, and grew the test suite to more than 690 tests.",
+      "Own the 27-issue roadmap and sprint planning for the Supernova team, and grew its test suite to more than 690 tests.",
+      "Built the framework that uses an AI judge to score translations, with held-out test sets and confidence intervals, so we can tell a real improvement from luck.",
+      "Chose the translation model through line-by-line comparisons with human subtitles. Judged quality rose from 9.03 to 9.41 out of 10, at half the token cost. I also showed that automatic prompt optimization did not hold up on unseen data.",
     ],
-    tools: "LLM-as-a-judge, fault injection, DSPy, Qwen, statistical testing, CI",
+    tools: "Python, LLM-as-a-judge, fault injection, DSPy, Qwen, statistical testing, CI",
     feature: "supernova",
   },
   {
@@ -195,22 +194,21 @@ export const experience: Job[] = [
     company: "VoSyn Technologies, Toronto",
     dates: "Aug 2025 to May 2026",
     summary:
-      "I made slow things fast. A 30-minute data job became a plain-English request, and our cloned voices started speaking six times sooner.",
+      "I made slow things fast. A 30-minute data job became a plain-English request, and our text-to-speech system now starts speaking six times sooner.",
     visual: "speed",
     points: [
-      "Built an agent that turns a plain-English request into a validated data pipeline run. A 30-minute manual job now takes about 10 seconds, with a 99% success rate after retries.",
-      "Added Arabic to a six-language text-to-speech and voice cloning pipeline, and cut the time to first audio from 870 ms to 140 ms.",
-      "Fine-tuned Qwen3 8B for English–Chinese translation in 6–8 GB of GPU memory. It beat Google Translate on our held-out subtitle test.",
-      "Converted the Chatterbox voice cloning model to ONNX with a 4-bit language model, and deployed it with Flask and Docker.",
+      "Data agent: checks the settings it writes before running the data pipeline, and retries failures. It reached a 99% success rate.",
+      "Text-to-speech and voice cloning: added Arabic to a six-language pipeline and cut the delay through thread tuning, quantization and streaming. Also converted a second model, Chatterbox, to ONNX and deployed it with Flask and Docker.",
+      "Translation: fine-tuned Qwen3 8B for English–Chinese translation in 6–8 GB of GPU memory. It beat Google Translate on our held-out subtitle test.",
     ],
-    tools: "PyTorch, QLoRA, ONNX, FastPitch, HiFi-GAN, OpenVoice, Flask, Docker",
+    tools: "Python, PyTorch, QLoRA, ONNX, FastPitch, HiFi-GAN, OpenVoice, Flask, Docker",
   },
   {
     role: "Research Assistant",
     company: "Lakehead University, Thunder Bay",
     dates: "Mar to Apr 2025",
     summary:
-      "I taught a model to label every pixel of a British street, then reused it in Germany with 61% less training. Published at ICMVA 2025.",
+      "I taught a model to label every pixel of a British street, then reused it on German streets, where training took 7 rounds instead of 18. Published at ICMVA 2025.",
     visual: "street",
     points: [
       "Trained and compared three sizes of SegFormer, a model that labels every pixel of a street scene. The best reached 82.4% mIoU on the CamVid dataset.",
@@ -226,12 +224,12 @@ export const experience: Job[] = [
     company: "BusinessNext, Mumbai",
     dates: "Nov 2022 to May 2023",
     summary:
-      "I kept banking systems running for HDFC Bank, which serves over 68 million customers, and cut their database resource use by 35%.",
+      "I worked on site at HDFC Bank, on the customer system its branch staff use. Most peak-hour slowdowns traced back to the database, so I fixed the slow queries and moved old data out of the way.",
     visual: "database",
     points: [
-      "Supported production systems for HDFC Bank, which serves over 68 million customers, at 99.9% uptime.",
-      "Cut database resource use by 35% through better indexing and fewer repeated queries.",
-      "Built logging and monitoring that cut the team's reported troubleshooting time by 85%.",
+      "Ranked slow queries by how long and how often they ran, then added missing indexes and rewrote repeated calls. Database resource use fell 35%.",
+      "Built scheduled jobs that archive or purge old records, freeing more than 500 GB. Moving pre-2022 records out of the main tables made some queries up to 90% faster.",
+      "Handled live incidents for a bank with over 68 million customers, at 99.9% uptime. Built Python logging tools that, by the team's own estimate, cut troubleshooting time by about 85%.",
     ],
     tools: "Python, SQL, query optimization, monitoring",
   },

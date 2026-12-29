@@ -3,7 +3,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { personal } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 
-const ghost = "btn border border-[#3a4770] text-night-text hover:border-night-muted";
+const ghost = "btn border border-edge text-night-text hover:border-night-muted";
 
 export default function Hero() {
   return (
@@ -24,7 +24,7 @@ export default function Hero() {
                   d="M3 10C45 4 88 3 128 6c26 2 48 3 69 0-38 1-82 3-118 8"
                   pathLength={1}
                   fill="none"
-                  stroke="#ff7a6b"
+                  stroke="var(--coral)"
                   strokeWidth={4}
                   strokeLinecap="round"
                   vectorEffect="non-scaling-stroke"
