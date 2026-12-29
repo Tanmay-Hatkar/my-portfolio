@@ -66,7 +66,7 @@ export default async function CasePage({ params }: Props) {
                 src="/work/sublayer-play.webp"
                 alt="Sublayer explainer where sending a word lights up the experts it uses"
                 width={2200}
-                height={1258}
+                height={1230}
                 sizes="(min-width: 1024px) 530px, 90vw"
                 className="w-full rounded-2xl"
               />
