@@ -9,10 +9,10 @@ const vars = (v: Record<string, string>) => v as CSSProperties;
 
 /** Each highlighted word in the request becomes the setting of the same colour. */
 const settings = [
-  { word: "500", name: "Rows", value: "500", tone: "#fdeab8" },
-  { word: "English", name: "From", value: "English", tone: "#d3dfff" },
-  { word: "French", name: "To", value: "French", tone: "#e6dcfb" },
-  { word: "OPUS", name: "Dataset", value: "OPUS", tone: "#d2ecf1" },
+  { word: "500", name: "Rows", value: "500", tone: "var(--tone-1)" },
+  { word: "English", name: "From", value: "English", tone: "var(--tone-2)" },
+  { word: "French", name: "To", value: "French", tone: "var(--tone-3)" },
+  { word: "OPUS", name: "Dataset", value: "OPUS", tone: "var(--tone-4)" },
 ];
 
 function Word({ i }: { i: number }) {
@@ -25,7 +25,7 @@ function Word({ i }: { i: number }) {
 
 function SpeedVisual() {
   return (
-    <InView className="grid h-full content-center gap-4 bg-[#dfe5fb] p-5 sm:p-8">
+    <InView className="grid h-full content-center gap-4 bg-wash p-5 sm:p-8">
       <div className="rounded-xl bg-card p-5">
         <p className="font-semibold">You type a sentence. It sets up the data job.</p>
         <p className="mt-3 text-lg leading-relaxed">
@@ -59,14 +59,14 @@ function DatabaseVisual() {
       <p className="font-semibold">{title}</p>
       <div className="mt-3 grid gap-1.5" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-green" : read(i) ? "bg-blue" : "bg-[#b9c6f2]"}`} />
+          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-green" : read(i) ? "bg-blue" : "bg-unread"}`} />
         ))}
       </div>
       <p className="mt-3 text-[0.95rem] leading-snug">{caption}</p>
     </div>
   );
   return (
-    <div className="grid h-full content-center gap-6 bg-[#dfe5fb] p-6 sm:p-8">
+    <div className="grid h-full content-center gap-6 bg-wash p-6 sm:p-8">
       <div className="grid grid-cols-2 gap-5 sm:gap-8">
         {column("No index", () => true, "Reads row after row to find the one you need")}
         {column("With an index", () => false, "Goes straight to it")}

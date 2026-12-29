@@ -12,6 +12,23 @@
   --night: #0f1730;
   --night-text: #e9edf8;
   --night-muted: #a3aeca;
+  --on-blue: #ffffff;
+  --wash: #dfe5fb;
+  --soft: #e5eafd;
+  --unread: #b9c6f2;
+  --edge: #3a4770;
+  --raise: #1b2646;
+  --coral: #ff7a6b;
+  --mark-rgb: 163, 178, 222;
+  --good: #d3ecdf;
+  --good-ink: #12573b;
+  --bad: #fbd6d1;
+  --bad-ink: #a3241a;
+  --delay: #f3b3aa;
+  --tone-1: #fdeab8;
+  --tone-2: #d3dfff;
+  --tone-3: #e6dcfb;
+  --tone-4: #d2ecf1;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -27,6 +44,18 @@
   --color-night: var(--night);
   --color-night-text: var(--night-text);
   --color-night-muted: var(--night-muted);
+  --color-on-blue: var(--on-blue);
+  --color-wash: var(--wash);
+  --color-soft: var(--soft);
+  --color-unread: var(--unread);
+  --color-edge: var(--edge);
+  --color-raise: var(--raise);
+  --color-coral: var(--coral);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --color-delay: var(--delay);
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
 }
@@ -216,7 +245,7 @@ p {
 }
 @keyframes mark-in {
   from {
-    background-color: #ff7a6b;
+    background-color: var(--coral);
   }
 }
 

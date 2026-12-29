@@ -18,6 +18,9 @@ export default function FaultField() {
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
 
+    const look = getComputedStyle(canvas);
+    const coral = look.getPropertyValue("--coral");
+    const marksRgb = look.getPropertyValue("--mark-rgb");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let marks: Mark[] = [];
     let w = 0;
@@ -80,7 +83,7 @@ export default function FaultField() {
         const shown = m.found > 0 || (still && m.bad);
         const s = 4.5 * (1 + near * 0.75);
         const dir = m.bad ? -1 : 1;
-        ctx.strokeStyle = shown ? "#ff7a6b" : `rgba(163,178,222,${0.3 + near * 0.7})`;
+        ctx.strokeStyle = shown ? coral : `rgba(${marksRgb},${0.3 + near * 0.7})`;
         ctx.lineWidth = shown ? 2.4 : 1.6 + near * 0.6;
         ctx.beginPath();
         ctx.moveTo(m.x - s * dir, m.y);

@@ -33,9 +33,9 @@ const faults = [
 
 function Verdict({ label, caught }: { label: string; caught: boolean }) {
   return (
-    <div className={`rounded-xl p-4 ${caught ? "bg-[#d3ecdf]" : "bg-[#fbd6d1]"}`}>
+    <div className={`rounded-xl p-4 ${caught ? "bg-good" : "bg-bad"}`}>
       <p className="text-sm">{label}</p>
-      <p className={`mt-0.5 text-xl font-bold ${caught ? "text-[#12573b]" : "text-[#a3241a]"}`}>
+      <p className={`mt-0.5 text-xl font-bold ${caught ? "text-good-ink" : "text-bad-ink"}`}>
         {caught ? "Caught it" : "Missed it"}
       </p>
     </div>
@@ -48,7 +48,7 @@ export default function PlantError() {
   const fault = picked === null ? null : faults[picked];
 
   return (
-    <div className="flex h-full flex-col bg-[#dfe5fb] p-5 sm:p-8">
+    <div className="flex h-full flex-col bg-wash p-5 sm:p-8">
       <p className="text-xl leading-snug font-bold">Break this translation. Will the AI judge notice?</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {faults.map((f, i) => (
@@ -58,7 +58,7 @@ export default function PlantError() {
             aria-pressed={picked === i}
             onClick={() => setPicked(i)}
             className={`min-h-11 rounded-lg px-3.5 text-[0.95rem] font-semibold transition-colors ${
-              picked === i ? "bg-blue text-white" : "bg-card hover:bg-[#f3f5ff]"
+              picked === i ? "bg-blue text-on-blue" : "bg-card hover:bg-soft"
             }`}
           >
             {f.button}
@@ -72,7 +72,7 @@ export default function PlantError() {
           {fault ? (
             <>
               {fault.before}
-              <span className="mark-in rounded bg-[#fbd6d1] px-1">{fault.changed}</span>
+              <span className="mark-in rounded bg-bad px-1">{fault.changed}</span>
               {fault.after}
             </>
           ) : (

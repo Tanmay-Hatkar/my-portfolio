@@ -41,7 +41,7 @@ export default function Experience() {
                 <summary className="inline-flex min-h-11 items-center gap-2.5 font-semibold transition-colors hover:text-blue">
                   <svg
                     viewBox="0 0 24 24"
-                    className="h-7 w-7 rounded-full bg-ink p-1.5 text-white"
+                    className="h-7 w-7 rounded-full bg-ink p-1.5 text-paper"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth={3}

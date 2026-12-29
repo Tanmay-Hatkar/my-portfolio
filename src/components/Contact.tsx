@@ -21,7 +21,7 @@ export default function Contact() {
             I&apos;m happy to talk about ML, LLM and AI evaluation roles, or a problem you&apos;re stuck on.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={`mailto:${personal.email}`} className="btn gap-2 bg-blue text-white">
+            <a href={`mailto:${personal.email}`} className="btn gap-2 bg-blue text-on-blue">
               <MailIcon className="h-5 w-5" /> Email me
             </a>
             <a href={personal.linkedin} className={outline}>

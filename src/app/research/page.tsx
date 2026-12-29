@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const runs = [
-  { label: "Starting from scratch", epochs: 18, tone: "bg-[#9aa6c8]" },
+  { label: "Starting from scratch", epochs: 18, tone: "bg-unread" },
   { label: "Reusing the UK model", epochs: 7, tone: "bg-blue" },
 ];
 
@@ -50,7 +50,7 @@ export default function Research() {
                 <span>{r.label}</span>
                 <span className="font-semibold tabular-nums">{r.epochs} rounds</span>
               </p>
-              <div className="mt-2 h-5 overflow-hidden rounded-md bg-[#e1e6f1]">
+              <div className="mt-2 h-5 overflow-hidden rounded-md bg-soft">
                 <div
                   className={`bar h-full rounded-md ${r.tone}`}
                   style={{ width: `${(r.epochs / 18) * 100}%`, "--t": `${r.epochs / 7}s` } as CSSProperties}

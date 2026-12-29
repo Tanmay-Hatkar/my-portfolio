@@ -23,7 +23,7 @@ export default function VoiceDelay() {
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
-          className="min-h-11 shrink-0 rounded-lg bg-ink px-4 text-sm font-semibold text-white transition-transform active:scale-95"
+          className="min-h-11 shrink-0 rounded-lg bg-ink px-4 text-sm font-semibold text-paper transition-transform active:scale-95"
         >
           Replay
         </button>
@@ -43,8 +43,8 @@ export default function VoiceDelay() {
               aria-hidden="true"
               style={{ "--wait": `${r.ms}ms`, "--rest": `${SPAN - r.ms}ms` } as CSSProperties}
             >
-              <span className="silence h-full shrink-0 rounded-l bg-[#f3b3aa]" style={{ width: `${(r.ms / SPAN) * 100}%` }} />
-              <span className="voice flex h-full min-w-0 flex-1 items-center justify-between overflow-hidden rounded-r bg-[#e5eafd] px-1.5">
+              <span className="silence h-full shrink-0 rounded-l bg-delay" style={{ width: `${(r.ms / SPAN) * 100}%` }} />
+              <span className="voice flex h-full min-w-0 flex-1 items-center justify-between overflow-hidden rounded-r bg-soft px-1.5">
                 {heights.slice(0, Math.round((1 - r.ms / SPAN) * heights.length)).map((h, i) => (
                   <span key={i} className="w-1 rounded-full bg-blue" style={{ height: `${h}%` }} />
                 ))}
@@ -55,7 +55,7 @@ export default function VoiceDelay() {
       </div>
       <p className="mt-3 flex gap-5 text-sm">
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-sm bg-[#f3b3aa]" /> Delay
+          <span className="h-3 w-3 rounded-sm bg-delay" /> Delay
         </span>
         <span className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-sm bg-blue" /> Speech
