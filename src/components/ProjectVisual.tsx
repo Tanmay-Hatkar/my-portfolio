@@ -30,9 +30,9 @@ function JudgeVisual() {
 }
 
 function PhonesVisual() {
-  const shot = "absolute w-[46%] max-w-48 overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink";
+  const shot = "absolute w-[46%] max-w-48 overflow-hidden rounded-[1.6rem] border-[5px] border-[#3a4770] bg-ink";
   return (
-    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-[#fbe3d0]">
+    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-night">
       {[
         ["chat", "Hyperfocus chat, turning a sentence into a planned task"],
         ["goals", "Hyperfocus weekly goals"],
@@ -48,7 +48,7 @@ function PhonesVisual() {
 
 function SublayerVisual() {
   return (
-    <div className="grid h-full items-center bg-[#cfe3df] p-5 sm:p-8">
+    <div className="grid h-full items-center bg-night p-5 sm:p-8">
       <div className="relative pb-[8%]">
         <Image
           src="/work/sublayer-home.webp"
@@ -56,7 +56,7 @@ function SublayerVisual() {
           width={2200}
           height={1520}
           sizes="(min-width: 1024px) 900px, 90vw"
-          className="w-[88%] rounded-lg shadow-[0_12px_32px_#0d2b2f33] sm:rounded-xl"
+          className="w-[88%] rounded-lg sm:rounded-xl"
         />
         <Image
           src="/work/sublayer-story.webp"
@@ -64,7 +64,7 @@ function SublayerVisual() {
           width={780}
           height={1584}
           sizes="(min-width: 1024px) 300px, 30vw"
-          className="absolute right-0 bottom-0 w-[27%] rounded-xl border-[3px] border-ink sm:rounded-2xl sm:border-4"
+          className="absolute right-0 bottom-0 w-[27%] rounded-xl border-[3px] border-[#3a4770] sm:rounded-2xl sm:border-4"
         />
       </div>
     </div>
@@ -74,7 +74,7 @@ function SublayerVisual() {
 export function CheckerVisual() {
   const good = "#cfeadd";
   return (
-    <InView className="grid h-full content-center bg-[#d8ebe4] p-6 sm:p-10">
+    <InView className="grid h-full content-center bg-[#dfe5fb] p-6 sm:p-10">
       <div className="rounded-xl bg-card p-6 sm:p-7">
         <p className="text-sm text-muted">A draft being checked (example)</p>
         <p className="mt-3 text-lg leading-loose font-medium sm:text-xl sm:leading-loose">
