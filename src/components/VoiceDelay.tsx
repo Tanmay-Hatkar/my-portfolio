@@ -19,7 +19,7 @@ export default function VoiceDelay() {
   return (
     <div className="rounded-xl bg-card p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-semibold">Delay before the AI voice starts speaking</p>
+        <p className="font-semibold">Text-to-speech in a cloned voice</p>
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
@@ -28,6 +28,9 @@ export default function VoiceDelay() {
           Play
         </button>
       </div>
+      <p className="mt-2 text-[0.95rem] text-muted">
+        You give it text, and it reads it aloud. This is the delay before you hear the first word.
+      </p>
       <div key={run} className="mt-3 grid gap-3">
         {rows.map((r) => (
           <div key={r.label}>
@@ -55,7 +58,7 @@ export default function VoiceDelay() {
           <span className="h-3 w-3 rounded-sm bg-[#f3b3aa]" /> Delay
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-sm bg-blue" /> Voice speaking
+          <span className="h-3 w-3 rounded-sm bg-blue" /> Speech
         </span>
       </p>
     </div>

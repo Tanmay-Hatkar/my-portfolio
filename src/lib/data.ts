@@ -194,11 +194,11 @@ export const experience: Job[] = [
     company: "VoSyn Technologies, Toronto",
     dates: "Aug 2025 to May 2026",
     summary:
-      "I made slow things fast. A 30-minute data job became a plain-English request, and our cloned voices started speaking six times sooner.",
+      "I made slow things fast. A 30-minute data job became a plain-English request, and our text-to-speech system now starts speaking six times sooner.",
     visual: "speed",
     points: [
       "Data agent: checks the settings it writes before running the data pipeline, and retries failures. It reached a 99% success rate.",
-      "Voice cloning: added Arabic to a six-language pipeline and cut the delay through thread tuning, quantization and streaming. Also converted a second model, Chatterbox, to ONNX and deployed it with Flask and Docker.",
+      "Text-to-speech and voice cloning: added Arabic to a six-language pipeline and cut the delay through thread tuning, quantization and streaming. Also converted a second model, Chatterbox, to ONNX and deployed it with Flask and Docker.",
       "Translation: fine-tuned Qwen3 8B for English–Chinese translation in 6–8 GB of GPU memory. It beat Google Translate on our held-out subtitle test.",
     ],
     tools: "PyTorch, QLoRA, ONNX, FastPitch, HiFi-GAN, OpenVoice, Flask, Docker",
