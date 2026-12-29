@@ -1,47 +1,38 @@
-import Section from "@/components/Section";
-import { personal } from "@/lib/data";
+import Image from "next/image";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/icons";
-import GitHubActivityGraph from "@/components/GitHubActivityGraph";
+import { personal } from "@/lib/data";
+
+const outline = "btn gap-2 border border-line bg-card hover:border-muted";
 
 export default function Contact() {
   return (
-    <Section id="contact" title="Get in touch">
-      <p className="max-w-xl leading-relaxed text-muted">
-        I&apos;m always open to discussing new opportunities, collaborations, or interesting problems in ML and AI. Feel free to reach out.
-      </p>
-
-      <div className="mt-6 flex flex-wrap gap-3">
-        <a
-          href={`mailto:${personal.email}`}
-          className="flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
-        >
-          <MailIcon className="h-4 w-4" />
-          {personal.email}
-        </a>
-        <a
-          href={personal.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-card"
-        >
-          <LinkedInIcon className="h-4 w-4" />
-          LinkedIn
-        </a>
-        <a
-          href={personal.github}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium transition-colors hover:bg-card"
-        >
-          <GitHubIcon className="h-4 w-4" />
-          GitHub
-        </a>
+    <section id="contact" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      <div className="reveal flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-12">
+        <Image
+          src="/headshot.jpg"
+          alt="Tanmay Hatkar"
+          width={400}
+          height={400}
+          className="h-36 w-36 shrink-0 rounded-2xl object-cover sm:h-52 sm:w-52"
+        />
+        <div>
+          <h2 className="text-3xl leading-tight font-bold sm:text-5xl">Have a model you&apos;re not sure about?</h2>
+          <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted">
+            I&apos;m happy to talk about ML and AI evaluation roles, or a problem you&apos;re stuck on.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={`mailto:${personal.email}`} className="btn gap-2 bg-blue text-white">
+              <MailIcon className="h-5 w-5" /> Email me
+            </a>
+            <a href={personal.linkedin} className={outline}>
+              <LinkedInIcon className="h-5 w-5" /> LinkedIn
+            </a>
+            <a href={personal.github} className={outline}>
+              <GitHubIcon className="h-5 w-5" /> GitHub
+            </a>
+          </div>
+        </div>
       </div>
-
-      <div className="mt-8 rounded-lg border border-border bg-card p-5">
-        <p className="text-sm font-medium">GitHub activity</p>
-        <GitHubActivityGraph />
-      </div>
-    </Section>
+    </section>
   );
 }

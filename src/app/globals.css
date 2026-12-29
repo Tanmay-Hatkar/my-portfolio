@@ -1,31 +1,313 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #f5f5f4;
-  --muted: #a3a3a3;
-  --border: #292524;
-  --card: #171412;
-  --accent: #fb923c;
+  --paper: #f2f4f9;
+  --card: #ffffff;
+  --ink: #121a2f;
+  --muted: #535d78;
+  --line: #d3d9e6;
+  --blue: #2443d8;
+  --red: #cf3529;
+  --green: #1b7450;
+  --night: #0f1730;
+  --night-text: #e9edf8;
+  --night-muted: #a3aeca;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
+  --color-paper: var(--paper);
   --color-card: var(--card);
-  --color-accent: var(--accent);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --color-night: var(--night);
+  --color-night-text: var(--night-text);
+  --color-night-muted: var(--night-muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-stretch: 110%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  text-wrap: balance;
+  letter-spacing: -0.03em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid #6f8bff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Text link whose underline is drawn from the left. */
+.link {
+  color: var(--blue);
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 0.45s var(--ease);
+}
+.link:hover {
+  animation: redraw 0.6s var(--ease);
+}
+@keyframes redraw {
+  from {
+    background-size: 0 1.5px;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.25s var(--ease), background-color 0.25s, border-color 0.25s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Red-pencil underline in the headline. */
+.pencil path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 0.9s 0.55s var(--ease) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.rise {
+  animation: rise 0.8s var(--ease) backwards;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Sections settle into place as they are scrolled to. Without support they are simply visible. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.15;
+      transform: translateY(36px);
+    }
+  }
+}
+
+/* Project visuals: play once, when .seen is added. The end state is the default state. */
+.seen .step {
+  animation: rise 0.6s var(--ease) backwards;
+  animation-delay: var(--d, 0s);
+}
+.seen .strike {
+  animation: strike 0.45s 1.5s var(--ease) backwards;
+}
+@keyframes strike {
+  from {
+    transform: rotate(-9deg) scaleX(0);
+  }
+}
+.strike {
+  transform: rotate(-9deg);
+  transform-origin: left;
+}
+.seen .mark {
+  animation: mark 0.5s var(--d, 0s) var(--ease) backwards;
+}
+.mark {
+  background: linear-gradient(var(--tone), var(--tone)) 0 0 / 100% 100% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+@keyframes mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+.seen .bar {
+  animation: grow var(--t, 1s) 0.2s linear backwards;
+}
+.bar {
+  transform-origin: left;
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Voice delay, on a real clock: silence grows for its true length, then the voice plays. */
+.silence {
+  transform-origin: left;
+  animation: grow var(--wait) linear backwards;
+}
+.voice {
+  animation: speak var(--rest) var(--wait) linear backwards;
+}
+@keyframes speak {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.mark-in {
+  animation: mark-in 0.5s var(--ease);
+}
+@keyframes mark-in {
+  from {
+    background-color: #ff7a6b;
+  }
+}
+
+/* "More details" opens smoothly where the browser supports it, and instantly elsewhere. */
+.more {
+  interpolate-size: allow-keywords;
+}
+.more::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition:
+    block-size 0.45s var(--ease),
+    opacity 0.35s,
+    content-visibility 0.45s allow-discrete;
+}
+.more[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.more summary {
+  list-style: none;
+  cursor: pointer;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more summary svg {
+  transition: transform 0.45s var(--ease);
+}
+.more[open] summary svg {
+  transform: rotate(135deg);
+}
+.more[open] .when-closed,
+.more:not([open]) .when-open {
+  display: none;
+}
+
+.phones > * {
+  transition: transform 0.8s var(--ease);
+}
+.phones > :nth-child(1) {
+  transform: translateX(-56%) rotate(-7deg) scale(0.88);
+}
+.phones > :nth-child(2) {
+  transform: translateX(56%) rotate(7deg) scale(0.88);
+}
+.phones:hover > :nth-child(1) {
+  transform: translateX(-68%) rotate(-9deg) scale(0.9);
+}
+.phones:hover > :nth-child(2) {
+  transform: translateX(68%) rotate(9deg) scale(0.9);
+}
+.phones:hover > :nth-child(3) {
+  transform: translateY(-8px);
+}
+
+.verdict {
+  animation: rise 0.45s var(--ease) backwards;
+}
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+/* Page changes: the project title travels, the rest crossfades. */
+::view-transition-group(.title) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }

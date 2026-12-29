@@ -1,228 +1,262 @@
 export const personal = {
   name: "Tanmay Hatkar",
   title: "ML Engineer & Team Lead",
-  location: "Toronto, ON",
+  location: "Toronto",
   email: "tanmay.hats@gmail.com",
-  phone: "+1 (807) 356-4863",
   linkedin: "https://www.linkedin.com/in/tanmay-hatkar-82180a190/",
   github: "https://github.com/Tanmay-Hatkar",
-  githubUsername: "Tanmay-Hatkar",
-  tagline:
-    "Building LLM-powered applications, autonomous AI agents, and production ML systems — from dataset strategy and fine-tuning to cloud deployment.",
-  summary:
-    "ML Engineer and Team Lead with experience building and leading development of LLM-powered applications, autonomous AI agents, and production ML systems. Hands-on across the full stack from dataset strategy and model fine-tuning to cloud deployment on GCP. Published researcher (ICMVA 2025) with a track record of picking up new domains quickly.",
 };
 
-export type Experience = {
+export type Slug = "supernova" | "hyperfocus" | "sublayer";
+
+export type CaseStudy = {
+  slug: Slug;
+  name: string;
+  kind: string;
+  headline: string;
+  summary: string;
+  links: { label: string; href: string }[];
+  facts: { value: string; label: string }[];
+  sections: { title: string; body: string[] }[];
+  weak: string[];
+  stack: string;
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: "supernova",
+    name: "Supernova",
+    kind: "Translation evaluation, VoSyn",
+    headline: "The judge gave untranslated text 10 out of 10",
+    summary:
+      "I lead the team building an English–Mandarin translation pipeline. Before trusting its scores, I broke good translations on purpose to see whether the AI judge would notice.",
+    links: [
+      {
+        label: "Read the public code and findings",
+        href: "https://github.com/Tanmay-Hatkar/supernova-multilingual-pipeline",
+      },
+    ],
+    facts: [
+      { value: "97", label: "planted-error cases across 7 error types" },
+      { value: "6 of 8", label: "swapped names the judge missed, into Mandarin" },
+      { value: "+0.38", label: "judged quality out of 10 from choosing a better model, at half the tokens" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        body: [
+          "The plan was to keep a language model frozen and let an optimizer rewrite its instructions. An optimizer improves whatever score you give it, and our score came from another AI acting as a judge. If the judge was wrong, we would get better at being wrong.",
+        ],
+      },
+      {
+        title: "What broke",
+        body: [
+          "I handed the judge plain English and called it a Spanish translation. It scored 10 out of 10, six times out of six. Nobody had told it which language to expect, so it correctly noted that the meaning was perfectly preserved.",
+          "Naming the target language took detection of that error from 0% to 100%. Simple string checks now also run before the judge, because a rule that can be checked exactly should never be left to a model.",
+        ],
+      },
+      {
+        title: "What I measured",
+        body: [
+          "Automatic prompt optimization looked good while it was tuning, then did not hold up on a sealed test set. I reported it as no gain.",
+          "Choosing the translator by comparing models line by line against human subtitles did help. Judged quality rose from 9.03 to 9.41 out of 10, with a 95% confidence interval of +0.19 to +0.62, at half the token cost.",
+        ],
+      },
+    ],
+    weak: [
+      "The judge still misses most swapped names into Mandarin. A dedicated name check is the obvious next step.",
+      "The test sets are small, so the results show which errors are hard to catch, not precise rates.",
+    ],
+    stack: "Python, DSPy, GEPA, Qwen, LLM-as-a-judge, bootstrap confidence intervals, 690+ automated tests",
+  },
+  {
+    slug: "hyperfocus",
+    name: "Hyperfocus",
+    kind: "Android app",
+    headline: "Plans don't fail because they're bad. They get forgotten.",
+    summary:
+      "Tell it “I'll start prep at 2:30” and it remembers, reminds you, and steps in if you open a distracting app when you said you'd be working.",
+    links: [
+      { label: "Try the preview", href: "https://overwatch-ai-seven.vercel.app" },
+      { label: "See the code", href: "https://github.com/Tanmay-Hatkar/overwatch-ai" },
+    ],
+    facts: [
+      { value: "600+", label: "backend tests" },
+      { value: "40+", label: "written decision records, including the reversals" },
+      { value: "3", label: "AI providers in a fallback chain" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        body: [
+          "People write a to-do list in the morning and stop looking at it by 11. App blockers don't know your plan, and planners don't step in when you drift. Hyperfocus does both.",
+        ],
+      },
+      {
+        title: "What I got wrong",
+        body: [
+          "I built a web app, browser push notifications, a weekly calendar grid and streaks. Then I removed all of them. The calendar competed with Google Calendar and buried the one idea that was new. Streaks punish exactly the people who need the help.",
+          "The Android app is now the only product. Each reversal has a written record of what changed and why.",
+        ],
+      },
+      {
+        title: "How it stays reliable",
+        body: [
+          "One AI call works out what you meant and writes the reply. The model picks from a table of real dates instead of calculating them, and the server checks its answer before saving anything.",
+          "Spotting a distracting app happens on the phone, with plain rules and no AI. The Android service that does it can see which app opened, but it cannot read the screen.",
+        ],
+      },
+    ],
+    weak: [
+      "It is still in active development and built around my own daily use.",
+      "It is Android only, and phone makers handle background apps very differently.",
+    ],
+    stack: "Python, FastAPI, Postgres, React Native, Expo, Kotlin, OpenAI, Groq, Ollama",
+  },
+  {
+    slug: "sublayer",
+    name: "Sublayer",
+    kind: "AI news for developers",
+    headline: "AI writes the draft. Then it has to prove every claim.",
+    summary:
+      "A live site that explains new AI models, papers and tools at three depths. Every claim in a draft is checked against its source, and I review each story before it goes up.",
+    links: [{ label: "Visit sublayer.fyi", href: "https://sublayer.fyi" }],
+    facts: [
+      { value: "Up to 3", label: "stories drafted and checked each day" },
+      { value: "6 of 7", label: "known mistakes the fact-checker reliably caught" },
+      { value: "0", label: "stories published without a person approving them" },
+    ],
+    sections: [
+      {
+        title: "The problem",
+        body: [
+          "AI news is either too shallow or full of formulas. I wanted something a working developer could skim in two minutes or dig into. AI can draft that every day, but it also makes things up.",
+        ],
+      },
+      {
+        title: "How a story gets through",
+        body: [
+          "The writer works only from the original paper or announcement, not from memory. A second pass must quote the source for every claim, and ordinary code confirms that those quotes and numbers really appear there.",
+          "The part that reads the internet has no power to change the site. A web page can contain hidden instructions, so its text is treated as information and never as a command.",
+        ],
+      },
+      {
+        title: "What broke",
+        body: [
+          "Early drafts linked to a different project with a similar name, and one put a company's own claim in a headline as if it were fact. I extended the checker to cover links and headlines, then ran the same test again. Both were fixed.",
+        ],
+      },
+    ],
+    weak: [
+      "One overstated claim still got past the checker, and I corrected it by hand. That is why a person approves every story.",
+      "It can draft the same news twice when it arrives from two different links.",
+    ],
+    stack: "Node.js, Claude, GitHub Actions, Railway, plain HTML, CSS and JavaScript",
+  },
+];
+
+export const getCase = (slug: string) => caseStudies.find((c) => c.slug === slug);
+
+export type Job = {
   role: string;
   company: string;
-  location: string;
-  start: string;
-  end: string;
-  bullets: string[];
-  tools: string[];
+  dates: string;
+  /** The one thing to remember. Always visible. */
+  summary: string;
+  /** Shown when the visitor opens "More details". */
+  points: string[];
+  tools: string;
+  visual: "judge" | "speed" | "street" | "database";
+  /** The case study that belongs to this role. */
+  feature?: Slug;
+  link?: { label: string; href: string };
 };
 
-export const experience: Experience[] = [
+export const experience: Job[] = [
   {
-    role: "Machine Learning Engineer - Team Lead",
-    company: "VoSyn Technologies",
-    location: "Toronto, ON",
-    start: "May 2026",
-    end: "Present",
-    bullets: [
-      "Lead R&D for Supernova pod building multilingual translation models (English, Cantonese, Mandarin), directing sprint planning and technical roadmap across dataset sourcing, model evaluation, and fine-tuning strategy.",
-      "Designed end-to-end research architecture and knowledge map for production localization pipeline integrating SFT, RL, and LLM-as-a-Judge evaluation framework.",
-      "Identified critical Cantonese data gap, most available datasets are Mandarin in Traditional script, directly reforming the team's data strategy and fine-tuning approach.",
+    role: "Machine Learning Engineer, Team Lead",
+    company: "VoSyn Technologies, Toronto",
+    dates: "May 2026 to now",
+    summary:
+      "I lead the team building an English–Mandarin translation pipeline. I planted 97 errors to test the AI judge that scores it, and found what it misses.",
+    visual: "judge",
+    link: { label: "Read the Supernova story", href: "/work/supernova" },
+    points: [
+      "Own the 27-issue roadmap and sprint planning for the Supernova team.",
+      "Built the framework that uses an AI judge to score translations, with held-out test sets and confidence intervals. Testing it with 97 planted errors showed it missed 6 of 8 swapped names into Mandarin.",
+      "Chose the translation model through line-by-line comparisons with human subtitles. Judged quality rose from 9.03 to 9.41 out of 10, at half the token cost.",
+      "Showed that automatic prompt optimization did not hold up on unseen data, and grew the test suite to more than 690 tests.",
     ],
-    tools: ["Multilingual MT", "SFT", "RL", "LLM-as-a-Judge", "Sprint Planning", "Data Strategy"],
+    tools: "LLM-as-a-judge, fault injection, DSPy, Qwen, statistical testing, CI",
+    feature: "supernova",
   },
   {
     role: "Machine Learning Engineer",
-    company: "VoSyn Technologies",
-    location: "Toronto, ON",
-    start: "Aug 2025",
-    end: "May 2026",
-    bullets: [
-      "Built LLM-powered data ingestion agent achieving 156x speedup (30 min → 10 sec) with 99% success rate through autonomous ETL pipeline execution and three-tier validation logic.",
-      "Fine-tuned Qwen3-8B for English-Chinese translation using QLoRA (4-bit quantization), achieving BLEU 47.86 and COMET 83.30 while reducing GPU memory requirements from 32GB to 6-8GB; integrated data quality filters using LaBSE embeddings.",
-      "Architected production ML infrastructure on Google Cloud Platform using Docker containerization and Flask REST APIs, establishing scalable deployment pipelines for LLM agents and TTS models.",
+    company: "VoSyn Technologies, Toronto",
+    dates: "Aug 2025 to May 2026",
+    summary:
+      "I made slow things fast. A 30-minute data job became a plain-English request, and our cloned voices started speaking six times sooner.",
+    visual: "speed",
+    points: [
+      "Built an agent that turns a plain-English request into a validated data pipeline run. A 30-minute manual job now takes about 10 seconds, with a 99% success rate after retries.",
+      "Added Arabic to a six-language text-to-speech and voice cloning pipeline, and cut the time to first audio from 870 ms to 140 ms.",
+      "Fine-tuned Qwen3 8B for English–Chinese translation in 6–8 GB of GPU memory. It beat Google Translate on our held-out subtitle test.",
+      "Converted the Chatterbox voice cloning model to ONNX with a 4-bit language model, and deployed it with Flask and Docker.",
     ],
-    tools: ["Qwen3-8B", "QLoRA", "LaBSE", "Docker", "Flask", "GCP", "ETL Pipelines"],
+    tools: "PyTorch, QLoRA, ONNX, FastPitch, HiFi-GAN, OpenVoice, Flask, Docker",
   },
   {
-    role: "Research Assistant - AI Engineer",
-    company: "Lakehead University",
-    location: "Thunder Bay, ON",
-    start: "Mar 2025",
-    end: "Apr 2025",
-    bullets: [
-      "Developed computer vision system for autonomous vehicles published at ICMVA 2025, achieving 82.4% accuracy with transformer-based architecture tested across UK, Germany, and India datasets.",
-      "Reduced model deployment time by 61% through transfer learning techniques while improving detection of safety-critical scenarios (pedestrians, cyclists) by 72%.",
-      "Implemented explainability features (confidence heatmaps, Grad-CAM) to visualize model uncertainty and build trust in AI-driven autonomous driving systems.",
+    role: "Research Assistant",
+    company: "Lakehead University, Thunder Bay",
+    dates: "Mar to Apr 2025",
+    summary:
+      "I taught a model to label every pixel of a British street, then reused it in Germany with 61% less training. Published at ICMVA 2025.",
+    visual: "street",
+    points: [
+      "Trained and compared three sizes of SegFormer, a model that labels every pixel of a street scene. The best reached 82.4% mIoU on the CamVid dataset.",
+      "Reused what the model learned on British streets for German ones. Training took 7 epochs instead of 18, and mIoU rose from 52.08% to 53.42%.",
+      "Added confidence heatmaps and Grad-CAM to show where the model is unsure, such as at object edges.",
+      "First author of the resulting ICMVA 2025 paper and a follow-up preprint.",
     ],
-    tools: ["SegFormer", "PyTorch", "Transfer Learning", "Grad-CAM", "Cross-Dataset Evaluation"],
+    tools: "PyTorch, SegFormer, transfer learning, Grad-CAM",
+    link: { label: "See the research", href: "/research" },
   },
   {
     role: "Software Engineer",
-    company: "BusinessNext",
-    location: "Mumbai, India",
-    start: "Nov 2022",
-    end: "May 2023",
-    bullets: [
-      "Maintained production systems for HDFC Bank (68M+ customers), resolving incidents within SLA during peak hours while ensuring 99.9% uptime for critical banking operations.",
-      "Reduced database resource usage by 35% through query optimization and strategic indexing, improving system capacity without additional infrastructure investment.",
-      "Decreased troubleshooting time by 85% through custom logging and monitoring solutions, enabling faster incident resolution.",
+    company: "BusinessNext, Mumbai",
+    dates: "Nov 2022 to May 2023",
+    summary:
+      "I kept banking systems running for HDFC Bank, which serves over 68 million customers, and cut their database resource use by 35%.",
+    visual: "database",
+    points: [
+      "Supported production systems for HDFC Bank, which serves over 68 million customers, at 99.9% uptime.",
+      "Cut database resource use by 35% through better indexing and fewer repeated queries.",
+      "Built logging and monitoring that cut the team's reported troubleshooting time by 85%.",
     ],
-    tools: ["SQL", "Query Optimization", "Indexing", "Logging & Monitoring", "Incident Response"],
+    tools: "Python, SQL, query optimization, monitoring",
   },
 ];
 
-export type StackGroup = {
-  label: string;
-  items: string[];
+export const education = {
+  degree: "MSc, Computer Science",
+  school: "Lakehead University, Thunder Bay",
+  dates: "Sep 2023 to May 2025",
+  grade: "Graduated with 90.33%.",
+  topics:
+    "Coursework included machine learning, pattern recognition, computer vision and computer networks.",
 };
 
-export type Project = {
-  name: string;
-  stack: string[];
-  stackGroups: StackGroup[];
-  bullets: string[];
-  writeup: string;
-  screenshots: string[];
-  link?: string;
-  repo?: string;
-};
-
-export const projects: Project[] = [
-  {
-    name: "Overwatch — Conversational AI Productivity Assistant",
-    stack: ["Python", "FastAPI", "React", "Capacitor", "OpenAI", "Groq", "Ollama", "Google OAuth"],
-    stackGroups: [
-      { label: "Frontend / Mobile", items: ["React", "Capacitor"] },
-      { label: "Backend", items: ["Python", "FastAPI", "Google OAuth", "JWT", "SQLite"] },
-      { label: "AI / LLM", items: ["OpenAI", "Groq", "Ollama"] },
-      { label: "Deployment", items: ["Railway", "Vercel"] },
-    ],
-    bullets: [
-      "Built a conversational AI assistant that turns natural language into structured actions (task CRUD, scheduling) via a single-call intent-classification pipeline returning schema-validated JSON, backed by a multi-provider LLM fallback chain (OpenAI → Groq → Ollama).",
-      "Grounded responses by injecting live Google Calendar events and pending tasks into prompts (RAG-lite, no vector store), with Pydantic validation and defensive parsing as guardrails against hallucination.",
-      "Shipped a deployed, multi-tenant app (Google OAuth/JWT, SQLite, Railway + Vercel) and a native Android build from one React codebase via Capacitor — adding voice I/O, on-device reminders, and a proactive briefing agent.",
-    ],
-    writeup:
-      "Overwatch classifies free-form user input into a schema-validated action — task CRUD or scheduling — in a single LLM call, falling back across OpenAI, Groq, and Ollama if a provider errors or rate-limits. Live Google Calendar events and pending tasks are injected directly into the prompt as lightweight retrieval context (RAG-lite, no vector store), with Pydantic validation catching malformed model output before it reaches the user. The same React codebase ships as a multi-tenant web app (Google OAuth/JWT, Railway + Vercel) and, via Capacitor, as a native Android build with voice I/O and on-device reminders.",
-    screenshots: [],
-  },
-  {
-    name: "AI Job Application Assistant",
-    stack: ["React", "TypeScript", "Python", "FastAPI", "LangChain", "FAISS"],
-    stackGroups: [
-      { label: "Frontend", items: ["React", "TypeScript"] },
-      { label: "Backend", items: ["Python", "FastAPI", "PostgreSQL", "Docker"] },
-      { label: "AI / ML", items: ["LangChain", "FAISS", "Sentence-Transformers"] },
-    ],
-    bullets: [
-      "Developed a RAG-powered web application with a React frontend and FastAPI backend orchestrating an LLM to generate job-specific materials, reducing preparation time from 45 minutes to under 2 minutes per application.",
-      "Engineered a semantic search pipeline using FAISS vector database and sentence-transformers achieving 65-80% match accuracy, retrieving relevant context from resume embeddings for LLM content generation.",
-      "Deployed a full-stack application with REST API architecture, PostgreSQL database, Docker containerization, and LangChain for LLM orchestration and prompt management.",
-    ],
-    writeup:
-      "Resume content is embedded and indexed in FAISS; incoming job descriptions are matched against that index via sentence-transformer embeddings to retrieve the most relevant resume context, which is then passed to an LLM through LangChain to draft job-specific application materials. The FastAPI backend persists data in PostgreSQL and is containerized with Docker, cutting prep time per application from 45 minutes to under 2.",
-    screenshots: [],
-  },
-];
-
-export type Publication = {
-  title: string;
-  venue: string;
-  description: string;
-  keyPoints: string[];
-  figures: string[];
-  link?: string;
-};
-
-export const publications: Publication[] = [
+export const papers = [
   {
     title: "Urban Scene Segmentation and Cross-Dataset Transfer Learning using SegFormer",
-    venue: "ICMVA 2025",
-    description:
-      "Published research advancing autonomous vehicle perception with 82.4% accuracy and systematic analysis of model scaling and cross-dataset transfer techniques for commercial AV deployment.",
-    keyPoints: [
-      "Transformer-based SegFormer architecture achieving 82.4% accuracy",
-      "Tested across UK, Germany, and India datasets for cross-dataset generalization",
-      "61% reduction in deployment time through transfer learning",
-      "72% improvement in detecting safety-critical scenarios (pedestrians, cyclists)",
-    ],
-    figures: [],
-    link: "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13734/3078755/Urban-scene-segmentation-and-cross-dataset-transfer-learning-using-SegFormer/10.1117/12.3078755.short",
+    venue: "ICMVA 2025, SPIE",
+    href: "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/13734/3078755/Urban-scene-segmentation-and-cross-dataset-transfer-learning-using-SegFormer/10.1117/12.3078755.short",
   },
   {
     title: "Explainable Transfer Learning of Cross-Dataset in Visual Scene Segmentation",
-    venue: "Preprints 2025",
-    description:
-      "Extended research with explainability techniques (confidence heatmaps, Grad-CAM) to enhance interpretability in AI decision systems.",
-    keyPoints: [
-      "Extends the segmentation work with explainability techniques",
-      "Confidence heatmaps visualize model uncertainty",
-      "Grad-CAM highlights the regions driving each prediction",
-      "Aimed at building trust in AI-driven autonomous driving systems",
-    ],
-    figures: [],
-    link: "https://www.preprints.org/manuscript/202511.0283",
+    venue: "Preprint, 2025",
+    href: "https://www.preprints.org/manuscript/202511.0283",
   },
 ];
 
-export type Education = {
-  degree: string;
-  school: string;
-  location: string;
-  start: string;
-  end: string;
-  detail: string;
-};
-
-export const education: Education[] = [
-  {
-    degree: "Master of Science, Computer Science",
-    school: "Lakehead University",
-    location: "Thunder Bay, ON",
-    start: "Sep 2023",
-    end: "May 2025",
-    detail: "Specialized in ML and AI with focus on computer vision, deep learning, and transfer learning. CGPA: 90.33%.",
-  },
-];
-
-export type SkillGroup = {
-  category: string;
-  skills: string[];
-};
-
-export const skills: SkillGroup[] = [
-  {
-    category: "AI / ML",
-    skills: [
-      "LLMs (Llama, GPT)",
-      "LangChain",
-      "RAG",
-      "FAISS",
-      "PyTorch",
-      "TensorFlow",
-      "HuggingFace",
-      "Transformers",
-      "Computer Vision",
-      "NLP",
-    ],
-  },
-  {
-    category: "Backend / Infrastructure",
-    skills: ["Python (4+ yrs)", "FastAPI", "Flask", "Docker", "PostgreSQL", "GCP", "Git", "CI/CD"],
-  },
-  {
-    category: "Frontend",
-    skills: ["React", "TypeScript", "shadcn/ui", "HTML/CSS", "REST API Integration"],
-  },
-  {
-    category: "Data & Tools",
-    skills: ["Vector Databases", "Embeddings", "NumPy", "Pandas", "Scikit-Learn", "Ollama", "BeautifulSoup"],
-  },
-];
+export const researchCode = "https://github.com/Tanmay-Hatkar/segformer-urban-scene-segmentation";
