@@ -224,12 +224,12 @@ export const experience: Job[] = [
     company: "BusinessNext, Mumbai",
     dates: "Nov 2022 to May 2023",
     summary:
-      "I kept banking systems running for HDFC Bank, which serves over 68 million customers, and cut their database resource use by 35%.",
+      "I worked on site at HDFC Bank, on the customer system its branch staff use. Most peak-hour slowdowns traced back to the database, so I fixed the slow queries and moved old data out of the way.",
     visual: "database",
     points: [
-      "Supported production systems for HDFC Bank, which serves over 68 million customers, at 99.9% uptime.",
-      "Cut database resource use by 35% through better indexing and fewer repeated queries.",
-      "Built logging and monitoring that cut the team's reported troubleshooting time by 85%.",
+      "Ranked slow queries by how long and how often they ran, then added missing indexes and rewrote repeated calls. Database resource use fell 35%.",
+      "Built scheduled jobs that archive or purge old records, freeing more than 500 GB. Moving pre-2022 records out of the main tables made some queries up to 90% faster.",
+      "Handled live incidents for a bank with over 68 million customers, at 99.9% uptime. Built Python logging tools that, by the team's own estimate, cut troubleshooting time by about 85%.",
     ],
     tools: "Python, SQL, query optimization, monitoring",
   },

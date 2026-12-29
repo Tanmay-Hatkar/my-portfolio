@@ -68,11 +68,11 @@ function DatabaseVisual() {
   return (
     <div className="grid h-full content-center gap-6 bg-[#e6def5] p-6 sm:p-8">
       <div className="grid grid-cols-2 gap-5 sm:gap-8">
-        {column("Without an index", () => true, "Reads row after row to find the one you need")}
+        {column("No index", () => true, "Reads row after row to find the one you need")}
         {column("With an index", () => false, "Goes straight to it")}
       </div>
-      <p className="text-lg">
-        <span className="font-display text-4xl font-bold tracking-tight">35%</span> less database resource use
+      <p className="text-lg leading-snug">
+        Adding missing indexes and rewriting repeated queries cut database resource use by <strong>35%</strong>.
       </p>
     </div>
   );
