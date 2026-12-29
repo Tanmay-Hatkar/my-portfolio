@@ -1,65 +1,35 @@
-"use client";
-
-import { useState } from "react";
+import Link from "next/link";
 import { personal } from "@/lib/data";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
-  { href: "#publications", label: "Publications" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", label: "Work" },
+  { href: "/research", label: "Research" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/80 backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-semibold tracking-tight">
+    <header
+      className="sticky top-0 z-40 bg-night text-night-text"
+      style={{ viewTransitionName: "site-header" }}
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:px-8 sm:py-3">
+        <Link href="/" className="font-display py-1 text-lg font-bold tracking-tight">
           {personal.name}
-        </a>
-
-        <nav className="hidden gap-6 text-sm text-muted md:flex">
-          {links.map((link) => (
-            <a key={link.href} href={link.href} className="transition-colors hover:text-foreground">
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-          onClick={() => setOpen((prev) => !prev)}
-          className="flex h-9 w-9 items-center justify-center rounded-md border border-border md:hidden"
-        >
-          <span className="sr-only">Menu</span>
-          <div className="flex flex-col gap-1">
-            <span className="h-0.5 w-4 bg-foreground" />
-            <span className="h-0.5 w-4 bg-foreground" />
-            <span className="h-0.5 w-4 bg-foreground" />
-          </div>
-        </button>
-      </div>
-
-      {open && (
-        <nav className="flex flex-col gap-1 border-t border-border px-6 py-4 text-sm md:hidden">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="rounded-md px-2 py-2 text-muted transition-colors hover:bg-card hover:text-foreground"
+        </Link>
+        <nav aria-label="Main" className="-mx-2 flex text-sm sm:text-base">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="rounded-md px-2 py-2 text-night-muted transition-colors hover:text-white sm:px-3"
             >
-              {link.label}
-            </a>
+              {l.label}
+            </Link>
           ))}
         </nav>
-      )}
+      </div>
     </header>
   );
 }
