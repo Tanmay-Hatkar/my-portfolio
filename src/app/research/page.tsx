@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const runs = [
   { label: "Starting from scratch", epochs: 18, tone: "bg-unread" },
-  { label: "Reusing the UK model", epochs: 7, tone: "bg-blue" },
+  { label: "Reusing the UK model", epochs: 7, tone: "bg-accent" },
 ];
 
 export default function Research() {

@@ -1,34 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f2f4f9;
-  --card: #ffffff;
-  --ink: #121a2f;
-  --muted: #535d78;
-  --line: #d3d9e6;
-  --blue: #2443d8;
-  --red: #cf3529;
-  --green: #1b7450;
-  --night: #0f1730;
-  --night-text: #e9edf8;
-  --night-muted: #a3aeca;
-  --on-blue: #ffffff;
-  --wash: #dfe5fb;
-  --soft: #e5eafd;
-  --unread: #b9c6f2;
-  --edge: #3a4770;
-  --raise: #1b2646;
-  --coral: #ff7a6b;
-  --mark-rgb: 163, 178, 222;
-  --good: #d3ecdf;
-  --good-ink: #12573b;
-  --bad: #fbd6d1;
-  --bad-ink: #a3241a;
-  --delay: #f3b3aa;
-  --tone-1: #fdeab8;
-  --tone-2: #d3dfff;
-  --tone-3: #e6dcfb;
-  --tone-4: #d2ecf1;
+  --paper: #f7f1e8;
+  --card: #fffdf9;
+  --ink: #2a1f18;
+  --muted: #6b5a4c;
+  --line: #e2d6c6;
+  --accent: #8f4c10;
+  --red: #c2321f;
+  --green: #2c6e49;
+  --night: #211813;
+  --night-text: #f7efe4;
+  --night-muted: #bfae9d;
+  --on-accent: #ffffff;
+  --wash: #efe2cf;
+  --soft: #f4e8d6;
+  --unread: #dcc4a3;
+  --edge: #5a4739;
+  --raise: #30241d;
+  --coral: #ff8a5c;
+  --mark-rgb: 205, 184, 160;
+  --good: #d5e8d6;
+  --good-ink: #1d5434;
+  --bad: #f8d3c8;
+  --bad-ink: #98280f;
+  --delay: #eeaa98;
+  --tone-1: #fbe3a6;
+  --tone-2: #f3d3b5;
+  --tone-3: #e8d9ea;
+  --tone-4: #d2e6df;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -38,13 +38,13 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-blue: var(--blue);
+  --color-accent: var(--accent);
   --color-red: var(--red);
   --color-green: var(--green);
   --color-night: var(--night);
   --color-night-text: var(--night-text);
   --color-night-muted: var(--night-muted);
-  --color-on-blue: var(--on-blue);
+  --color-on-accent: var(--on-accent);
   --color-wash: var(--wash);
   --color-soft: var(--soft);
   --color-unread: var(--unread);
@@ -92,12 +92,12 @@ p {
 }
 
 ::selection {
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 3px solid #6f8bff;
+  outline: 3px solid #c9761f;
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -105,7 +105,7 @@ p {
 /* Text link whose underline is drawn from the left. */
 .link {
   position: relative;
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 600;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 2px;

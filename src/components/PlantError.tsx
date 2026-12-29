@@ -58,7 +58,7 @@ export default function PlantError() {
             aria-pressed={picked === i}
             onClick={() => setPicked(i)}
             className={`min-h-11 rounded-lg px-3.5 text-[0.95rem] font-semibold transition-colors ${
-              picked === i ? "bg-blue text-on-blue" : "bg-card hover:bg-soft"
+              picked === i ? "bg-accent text-on-accent" : "bg-card hover:bg-soft"
             }`}
           >
             {f.button}

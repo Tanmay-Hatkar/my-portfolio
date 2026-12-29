@@ -59,7 +59,7 @@ function DatabaseVisual() {
       <p className="font-semibold">{title}</p>
       <div className="mt-3 grid gap-1.5" aria-hidden="true">
         {Array.from({ length: 9 }, (_, i) => (
-          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-green" : read(i) ? "bg-blue" : "bg-unread"}`} />
+          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-green" : read(i) ? "bg-accent" : "bg-unread"}`} />
         ))}
       </div>
       <p className="mt-3 text-[0.95rem] leading-snug">{caption}</p>

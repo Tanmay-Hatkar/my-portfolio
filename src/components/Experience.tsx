@@ -38,7 +38,7 @@ export default function Experience() {
                 </p>
               )}
               <details className="more mt-3">
-                <summary className="inline-flex min-h-11 items-center gap-2.5 font-semibold transition-colors hover:text-blue">
+                <summary className="inline-flex min-h-11 items-center gap-2.5 font-semibold transition-colors hover:text-accent">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-7 w-7 rounded-full bg-ink p-1.5 text-paper"
@@ -53,7 +53,7 @@ export default function Experience() {
                   <span className="when-closed">More details</span>
                   <span className="when-open">Fewer details</span>
                 </summary>
-                <ul className="max-w-prose list-disc space-y-3 pt-3 pb-1 pl-5 leading-relaxed marker:text-blue">
+                <ul className="max-w-prose list-disc space-y-3 pt-3 pb-1 pl-5 leading-relaxed marker:text-accent">
                   {job.points.map((p) => (
                     <li key={p}>{p}</li>
                   ))}
