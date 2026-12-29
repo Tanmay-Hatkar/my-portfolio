@@ -19,7 +19,7 @@ export default function VoiceDelay() {
   return (
     <div className="rounded-xl bg-card p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="font-semibold">How long you wait for the voice</p>
+        <p className="font-semibold">Delay before the AI voice starts speaking</p>
         <button
           type="button"
           onClick={() => setRun((r) => r + 1)}
@@ -33,7 +33,7 @@ export default function VoiceDelay() {
           <div key={r.label}>
             <p className="flex justify-between text-sm">
               <span>{r.label}</span>
-              <span className="tabular-nums">{r.ms} ms of silence</span>
+              <span className="tabular-nums">{r.ms} ms delay</span>
             </p>
             <div
               className="mt-1 flex h-8 items-center"
@@ -50,6 +50,14 @@ export default function VoiceDelay() {
           </div>
         ))}
       </div>
+      <p className="mt-3 flex gap-5 text-sm">
+        <span className="flex items-center gap-2">
+          <span className="h-3 w-3 rounded-sm bg-[#f3b3aa]" /> Delay
+        </span>
+        <span className="flex items-center gap-2">
+          <span className="h-3 w-3 rounded-sm bg-blue" /> Voice speaking
+        </span>
+      </p>
     </div>
   );
 }
