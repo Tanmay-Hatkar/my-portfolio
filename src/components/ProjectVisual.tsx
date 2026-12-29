@@ -32,7 +32,7 @@ function JudgeVisual() {
 function PhonesVisual() {
   const shot = "absolute w-[46%] max-w-48 overflow-hidden rounded-[1.6rem] border-[5px] border-edge bg-night";
   return (
-    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-night">
+    <div className="phones relative flex h-full min-h-[25rem] items-center justify-center overflow-hidden bg-stage">
       {[
         ["chat", "Hyperfocus chat, turning a sentence into a planned task"],
         ["goals", "Hyperfocus weekly goals"],
@@ -48,7 +48,7 @@ function PhonesVisual() {
 
 function SublayerVisual() {
   return (
-    <div className="grid h-full items-center bg-night p-5 sm:p-8">
+    <div className="grid h-full items-center bg-stage p-5 sm:p-8">
       <div className="relative pb-[8%]">
         <Image
           src="/work/sublayer-home.webp"
