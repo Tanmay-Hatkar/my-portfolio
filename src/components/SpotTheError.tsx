@@ -83,7 +83,7 @@ export default function SpotTheError() {
   };
 
   return (
-    <section className="mt-24 bg-night text-night-text sm:mt-32">
+    <section className="bg-night text-night-text">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
         <div>
           <h2 className="text-3xl leading-tight font-bold sm:text-5xl">Can you beat the AI judge?</h2>

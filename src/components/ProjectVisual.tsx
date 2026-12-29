@@ -5,7 +5,7 @@ import type { Slug } from "@/lib/data";
 
 const css = (vars: Record<string, string>) => vars as CSSProperties;
 
-export function JudgeVisual() {
+function JudgeVisual() {
   return (
     <InView className="@container grid h-full content-center gap-4 bg-[#dfe5fb] p-6 sm:p-8">
       <div className="step rounded-xl bg-card p-5">
@@ -46,7 +46,32 @@ function PhonesVisual() {
   );
 }
 
-function CheckerVisual() {
+function SublayerVisual() {
+  return (
+    <div className="grid h-full items-center bg-[#cfe3df] p-5 sm:p-8">
+      <div className="relative pb-[8%]">
+        <Image
+          src="/work/sublayer-home.webp"
+          alt="Sublayer home page, with one column per story showing how deep it goes"
+          width={2200}
+          height={1520}
+          sizes="(min-width: 1024px) 900px, 90vw"
+          className="w-[88%] rounded-lg shadow-[0_12px_32px_#0d2b2f33] sm:rounded-xl"
+        />
+        <Image
+          src="/work/sublayer-story.webp"
+          alt="A Sublayer story on a phone"
+          width={780}
+          height={1584}
+          sizes="(min-width: 1024px) 300px, 30vw"
+          className="absolute right-0 bottom-0 w-[27%] rounded-xl border-[3px] border-ink sm:rounded-2xl sm:border-4"
+        />
+      </div>
+    </div>
+  );
+}
+
+export function CheckerVisual() {
   const good = "#cfeadd";
   return (
     <InView className="grid h-full content-center bg-[#d8ebe4] p-6 sm:p-10">
@@ -77,5 +102,5 @@ function CheckerVisual() {
 export default function ProjectVisual({ slug }: { slug: Slug }) {
   if (slug === "supernova") return <JudgeVisual />;
   if (slug === "hyperfocus") return <PhonesVisual />;
-  return <CheckerVisual />;
+  return <SublayerVisual />;
 }

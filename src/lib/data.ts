@@ -243,7 +243,7 @@ export const education = {
   dates: "Sep 2023 to May 2025",
   grade: "Graduated with 90.33%.",
   topics:
-    "Coursework included machine learning, pattern recognition, computer vision, AI for autonomous systems and computer networks.",
+    "Coursework included machine learning, pattern recognition, computer vision and computer networks.",
 };
 
 export const papers = [

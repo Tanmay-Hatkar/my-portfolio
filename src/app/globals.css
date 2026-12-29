@@ -187,35 +187,29 @@ p {
   }
 }
 
-/* Voice delay, played at real speed: each wave starts after its true wait. */
-.wave > span {
-  animation:
-    speak 0.12s var(--wait) backwards,
-    wave 0.5s calc(var(--wait) + var(--i) * 45ms) ease-in-out 5 alternate;
+/* Voice delay, on a real clock: silence grows for its true length, then the voice plays. */
+.silence {
+  transform-origin: left;
+  animation: grow var(--wait) linear backwards;
+}
+.voice {
+  animation: speak var(--rest) var(--wait) linear backwards;
 }
 @keyframes speak {
   from {
-    opacity: 0;
+    clip-path: inset(0 100% 0 0);
   }
-}
-@keyframes wave {
   to {
-    transform: scaleY(0.35);
+    clip-path: inset(0);
   }
 }
 
-/* 7 of 20 blocks clear away. */
-.freed {
-  background: transparent;
-  box-shadow: inset 0 0 0 2px #b9a6dd;
+.mark-in {
+  animation: mark-in 0.5s var(--ease);
 }
-.seen .freed {
-  animation: free 0.5s var(--d) var(--ease) backwards;
-}
-@keyframes free {
+@keyframes mark-in {
   from {
-    background: #5b3fa0;
-    transform: scale(1.12);
+    background-color: #ff7a6b;
   }
 }
 

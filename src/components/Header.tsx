@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { personal } from "@/lib/data";
 
@@ -15,7 +16,8 @@ export default function Header() {
       style={{ viewTransitionName: "site-header" }}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:px-8 sm:py-3">
-        <Link href="/" className="font-display py-1 text-lg font-bold tracking-tight">
+        <Link href="/" className="font-display flex items-center gap-3 py-1 text-lg font-bold tracking-tight">
+          <Image src="/headshot-small.webp" alt="" width={200} height={240} className="h-12 w-10 rounded-lg object-cover" />
           {personal.name}
         </Link>
         <nav aria-label="Main" className="-mx-2 flex text-sm sm:text-base">

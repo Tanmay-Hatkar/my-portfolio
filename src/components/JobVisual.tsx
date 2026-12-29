@@ -1,27 +1,50 @@
 import type { CSSProperties } from "react";
 import InView from "@/components/InView";
-import { JudgeVisual } from "@/components/ProjectVisual";
+import PlantError from "@/components/PlantError";
 import StreetCompare from "@/components/StreetCompare";
 import VoiceDelay from "@/components/VoiceDelay";
 import type { Job } from "@/lib/data";
 
-const delay = (d: string) => ({ "--d": d }) as CSSProperties;
+const vars = (v: Record<string, string>) => v as CSSProperties;
+
+/** Each highlighted word in the request becomes the setting of the same colour. */
+const settings = [
+  { word: "500", name: "Rows", value: "500", tone: "#ffd98a" },
+  { word: "English", name: "From", value: "English", tone: "#bcd0ff" },
+  { word: "French", name: "To", value: "French", tone: "#f9c3bb" },
+  { word: "OPUS", name: "Dataset", value: "OPUS", tone: "#bfe6d1" },
+];
+
+function Word({ i }: { i: number }) {
+  return (
+    <span className="mark" style={vars({ "--tone": settings[i].tone, "--d": `${0.3 + i * 0.55}s` })}>
+      {settings[i].word}
+    </span>
+  );
+}
 
 function SpeedVisual() {
   return (
     <InView className="grid h-full content-center gap-4 bg-[#fbe9c6] p-5 sm:p-8">
       <div className="rounded-xl bg-card p-5">
-        <p className="step ml-auto w-fit rounded-2xl rounded-br-sm bg-ink px-4 py-2.5 text-white">
-          Get 500 English–French pairs
+        <p className="font-semibold">You type a sentence. It sets up the data job.</p>
+        <p className="mt-3 text-lg leading-relaxed">
+          “Get <Word i={0} /> <Word i={1} />–<Word i={2} /> pairs from <Word i={3} />”
         </p>
-        <p className="step mt-3 text-green" style={delay(".7s")}>
-          Settings written and checked
-        </p>
-        <p className="step mt-3 flex flex-wrap items-baseline gap-x-3" style={delay("1.3s")}>
-          <span className="font-display text-3xl font-bold tracking-tight">10 seconds</span>
-          <span className="text-muted">
-            was <s>30 minutes</s>
-          </span>
+        <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {settings.map((s, i) => (
+            <div
+              key={s.name}
+              className="step rounded-lg px-3 py-2"
+              style={{ background: s.tone, ...vars({ "--d": `${0.55 + i * 0.55}s` }) }}
+            >
+              <dt className="text-sm">{s.name}</dt>
+              <dd className="font-semibold">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4">
+          About <strong>10 seconds</strong>. By hand, it took <strong>30 minutes</strong>.
         </p>
       </div>
       <VoiceDelay />
@@ -29,27 +52,34 @@ function SpeedVisual() {
   );
 }
 
+/** Still on purpose: the two columns explain an index better than movement would. */
 function DatabaseVisual() {
-  return (
-    <InView className="grid h-full content-center bg-[#e6def5] p-6 sm:p-10">
-      <div className="grid grid-cols-5 gap-2 sm:gap-3" aria-hidden="true">
-        {Array.from({ length: 20 }, (_, i) => (
-          <span
-            key={i}
-            className={`h-10 rounded-md sm:h-12 ${i < 13 ? "bg-[#5b3fa0]" : "freed"}`}
-            style={delay(`${0.5 + (i - 13) * 0.14}s`)}
-          />
+  const column = (title: string, read: (i: number) => boolean, caption: string) => (
+    <div>
+      <p className="font-semibold">{title}</p>
+      <div className="mt-3 grid gap-1.5" aria-hidden="true">
+        {Array.from({ length: 9 }, (_, i) => (
+          <span key={i} className={`h-4 rounded ${i === 6 ? "bg-[#f0a02c]" : read(i) ? "bg-[#5b3fa0]" : "bg-[#cfc2ea]"}`} />
         ))}
       </div>
-      <p className="mt-6 text-lg">
+      <p className="mt-3 text-[0.95rem] leading-snug">{caption}</p>
+    </div>
+  );
+  return (
+    <div className="grid h-full content-center gap-6 bg-[#e6def5] p-6 sm:p-8">
+      <div className="grid grid-cols-2 gap-5 sm:gap-8">
+        {column("Without an index", () => true, "Reads row after row to find the one you need")}
+        {column("With an index", () => false, "Goes straight to it")}
+      </div>
+      <p className="text-lg">
         <span className="font-display text-4xl font-bold tracking-tight">35%</span> less database resource use
       </p>
-    </InView>
+    </div>
   );
 }
 
 export default function JobVisual({ visual }: { visual: Job["visual"] }) {
-  if (visual === "judge") return <JudgeVisual />;
+  if (visual === "judge") return <PlantError />;
   if (visual === "speed") return <SpeedVisual />;
   if (visual === "street") return <StreetCompare />;
   return <DatabaseVisual />;
