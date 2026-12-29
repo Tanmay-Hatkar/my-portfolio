@@ -45,10 +45,17 @@ body {
 
 h1,
 h2,
+h3,
+.font-display {
+  font-stretch: 110%;
+}
+
+h1,
+h2,
 h3 {
   font-family: var(--font-heading), system-ui, sans-serif;
   text-wrap: balance;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 p {

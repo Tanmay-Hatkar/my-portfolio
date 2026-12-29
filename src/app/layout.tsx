@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Archivo, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const heading = Bricolage_Grotesque({ variable: "--font-heading", subsets: ["latin"] });
+const heading = Archivo({ variable: "--font-heading", subsets: ["latin"], axes: ["wdth"] });
 const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
 
 const description =
