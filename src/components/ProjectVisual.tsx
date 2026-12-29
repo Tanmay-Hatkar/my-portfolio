@@ -5,7 +5,7 @@ import type { Slug } from "@/lib/data";
 
 const css = (vars: Record<string, string>) => vars as CSSProperties;
 
-function JudgeVisual() {
+export function JudgeVisual() {
   return (
     <InView className="@container grid h-full content-center gap-4 bg-[#dfe5fb] p-6 sm:p-8">
       <div className="step rounded-xl bg-card p-5">

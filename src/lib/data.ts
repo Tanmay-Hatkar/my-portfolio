@@ -161,9 +161,13 @@ export type Job = {
   role: string;
   company: string;
   dates: string;
+  /** The one thing to remember. Always visible. */
+  summary: string;
+  /** Shown when the visitor opens "More details". */
   points: string[];
   tools: string;
-  /** Shows this case study inside the role. */
+  visual: "judge" | "speed" | "street" | "database";
+  /** The case study that belongs to this role. */
   feature?: Slug;
   link?: { label: string; href: string };
 };
@@ -173,8 +177,12 @@ export const experience: Job[] = [
     role: "Machine Learning Engineer, Team Lead",
     company: "VoSyn Technologies, Toronto",
     dates: "May 2026 to now",
+    summary:
+      "I lead the team building an English–Mandarin translation pipeline. I planted 97 errors to test the AI judge that scores it, and found what it misses.",
+    visual: "judge",
+    link: { label: "Read the Supernova story", href: "/work/supernova" },
     points: [
-      "Lead the Supernova team, which is building an English–Mandarin translation pipeline. I own the 27-issue roadmap and sprint planning.",
+      "Own the 27-issue roadmap and sprint planning for the Supernova team.",
       "Built the framework that uses an AI judge to score translations, with held-out test sets and confidence intervals. Testing it with 97 planted errors showed it missed 6 of 8 swapped names into Mandarin.",
       "Chose the translation model through line-by-line comparisons with human subtitles. Judged quality rose from 9.03 to 9.41 out of 10, at half the token cost.",
       "Showed that automatic prompt optimization did not hold up on unseen data, and grew the test suite to more than 690 tests.",
@@ -186,6 +194,9 @@ export const experience: Job[] = [
     role: "Machine Learning Engineer",
     company: "VoSyn Technologies, Toronto",
     dates: "Aug 2025 to May 2026",
+    summary:
+      "I made slow things fast. A 30-minute data job became a plain-English request, and our cloned voices started speaking six times sooner.",
+    visual: "speed",
     points: [
       "Built an agent that turns a plain-English request into a validated data pipeline run. A 30-minute manual job now takes about 10 seconds, with a 99% success rate after retries.",
       "Added Arabic to a six-language text-to-speech and voice cloning pipeline, and cut the time to first audio from 870 ms to 140 ms.",
@@ -198,6 +209,9 @@ export const experience: Job[] = [
     role: "Research Assistant",
     company: "Lakehead University, Thunder Bay",
     dates: "Mar to Apr 2025",
+    summary:
+      "I taught a model to label every pixel of a British street, then reused it in Germany with 61% less training. Published at ICMVA 2025.",
+    visual: "street",
     points: [
       "Trained and compared three sizes of SegFormer, a model that labels every pixel of a street scene. The best reached 82.4% mIoU on the CamVid dataset.",
       "Reused what the model learned on British streets for German ones. Training took 7 epochs instead of 18, and mIoU rose from 52.08% to 53.42%.",
@@ -211,6 +225,9 @@ export const experience: Job[] = [
     role: "Software Engineer",
     company: "BusinessNext, Mumbai",
     dates: "Nov 2022 to May 2023",
+    summary:
+      "I kept banking systems running for HDFC Bank, which serves over 68 million customers, and cut their database resource use by 35%.",
+    visual: "database",
     points: [
       "Supported production systems for HDFC Bank, which serves over 68 million customers, at 99.9% uptime.",
       "Cut database resource use by 35% through better indexing and fewer repeated queries.",

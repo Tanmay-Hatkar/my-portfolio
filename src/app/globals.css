@@ -187,6 +187,73 @@ p {
   }
 }
 
+/* Voice delay, played at real speed: each wave starts after its true wait. */
+.wave > span {
+  animation:
+    speak 0.12s var(--wait) backwards,
+    wave 0.5s calc(var(--wait) + var(--i) * 45ms) ease-in-out 5 alternate;
+}
+@keyframes speak {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wave {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+
+/* 7 of 20 blocks clear away. */
+.freed {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px #b9a6dd;
+}
+.seen .freed {
+  animation: free 0.5s var(--d) var(--ease) backwards;
+}
+@keyframes free {
+  from {
+    background: #5b3fa0;
+    transform: scale(1.12);
+  }
+}
+
+/* "More details" opens smoothly where the browser supports it, and instantly elsewhere. */
+.more {
+  interpolate-size: allow-keywords;
+}
+.more::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  opacity: 0;
+  transition:
+    block-size 0.45s var(--ease),
+    opacity 0.35s,
+    content-visibility 0.45s allow-discrete;
+}
+.more[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+.more summary {
+  list-style: none;
+  cursor: pointer;
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more summary svg {
+  transition: transform 0.45s var(--ease);
+}
+.more[open] summary svg {
+  transform: rotate(135deg);
+}
+.more[open] .when-closed,
+.more:not([open]) .when-open {
+  display: none;
+}
+
 .phones > * {
   transition: transform 0.8s var(--ease);
 }

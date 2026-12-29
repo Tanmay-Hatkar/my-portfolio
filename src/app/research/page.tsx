@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Compare from "@/components/Compare";
 import InView from "@/components/InView";
-import { streetCompare } from "@/components/ResearchTeaser";
+import StreetCompare from "@/components/StreetCompare";
 import { papers, researchCode } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function Research() {
       </p>
 
       <section className="mt-14 grid items-center gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-        {streetCompare}
+        <StreetCompare />
         <div>
           <h2 className="text-3xl font-bold">First, learn one place well</h2>
           <p className="mt-4 text-lg leading-relaxed">
