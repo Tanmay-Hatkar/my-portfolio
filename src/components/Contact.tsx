@@ -17,7 +17,7 @@ export default function Contact() {
             className="h-36 w-36 shrink-0 rounded-2xl object-cover sm:h-52 sm:w-52"
           />
           <div>
-            <h2 className="text-3xl leading-tight font-bold sm:text-5xl">Have a model you&apos;re not sure about?</h2>
+            <h2 className="text-3xl leading-tight font-bold sm:text-5xl">Hiring for ML or LLM work? Let&apos;s talk.</h2>
             <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted">
               I&apos;m happy to talk about ML, LLM and AI evaluation roles, or a problem you&apos;re stuck on.
             </p>

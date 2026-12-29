@@ -20,7 +20,6 @@
   --edge: #574839;
   --raise: #2a221c;
   --coral: #ff8a6b;
-  --mark-rgb: 205, 184, 160;
   --good: #26432f;
   --good-ink: #a5dfb9;
   --bad: #5a2a20;
@@ -222,6 +221,30 @@ p {
 @keyframes grow {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* Opening tiles: play once, when first seen. */
+.seen .tile-in {
+  animation: rise 0.7s var(--d) var(--ease) backwards;
+}
+.seen .tile-bar {
+  animation: tile-bar 0.6s var(--d) var(--ease) backwards;
+}
+.tile-wipe {
+  clip-path: inset(0 0 0 50%);
+}
+.seen .tile-wipe {
+  animation: tile-wipe 1.6s var(--d) var(--ease) backwards;
+}
+@keyframes tile-bar {
+  from {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes tile-wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
   }
 }
 

@@ -9,7 +9,7 @@ const heading = Archivo({ variable: "--font-heading", subsets: ["latin"], axes: 
 const body = Instrument_Sans({ variable: "--font-body", subsets: ["latin"] });
 
 const description =
-  "ML engineer and team lead in Toronto. I build LLM systems, then plant errors in them to find out what they miss.";
+  "ML engineer and team lead in Toronto. I build AI systems for translation, speech, data and vision, and make sure they work.";
 
 export const metadata: Metadata = {
   title: { default: "Tanmay Hatkar, ML Engineer", template: "%s | Tanmay Hatkar" },
