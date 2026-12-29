@@ -5,7 +5,7 @@ import { education, experience } from "@/lib/data";
 export default function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-5 pt-20 sm:px-8 sm:pt-28">
-      <h2 className="text-3xl font-bold sm:text-4xl">Experience</h2>
+      <h2 className="text-4xl font-bold sm:text-6xl">Experience</h2>
       <div className="mt-12 grid gap-20 sm:gap-24">
         {experience.map((job, i) => (
           <article
@@ -64,8 +64,8 @@ export default function Experience() {
         ))}
       </div>
 
-      <h2 className="mt-24 text-3xl font-bold sm:mt-32 sm:text-4xl">Education</h2>
-      <div className="reveal mt-8 grid gap-5 border-y border-line py-10 lg:grid-cols-2 lg:gap-14">
+      <h2 className="mt-24 border-t-2 border-ink pt-8 sm:pt-10 text-4xl font-bold sm:text-6xl sm:mt-32">Education</h2>
+      <div className="reveal mt-10 grid gap-5 lg:grid-cols-2 lg:gap-14">
         <div>
           <h3 className="text-2xl font-bold">{education.degree}</h3>
           <p className="mt-2 text-muted">
