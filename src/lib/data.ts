@@ -162,42 +162,72 @@ export type Job = {
   company: string;
   dates: string;
   points: string[];
+  tools: string;
+  /** Shows this case study inside the role. */
+  feature?: Slug;
+  link?: { label: string; href: string };
 };
 
 export const experience: Job[] = [
   {
     role: "Machine Learning Engineer, Team Lead",
-    company: "VoSyn Technologies",
+    company: "VoSyn Technologies, Toronto",
     dates: "May 2026 to now",
     points: [
-      "Lead the Supernova team: roadmap, sprint planning, and the evaluation work described above.",
+      "Lead the Supernova team, which is building an English–Mandarin translation pipeline. I own the 27-issue roadmap and sprint planning.",
+      "Built the framework that uses an AI judge to score translations, with held-out test sets and confidence intervals. Testing it with 97 planted errors showed it missed 6 of 8 swapped names into Mandarin.",
+      "Chose the translation model through line-by-line comparisons with human subtitles. Judged quality rose from 9.03 to 9.41 out of 10, at half the token cost.",
+      "Showed that automatic prompt optimization did not hold up on unseen data, and grew the test suite to more than 690 tests.",
     ],
+    tools: "LLM-as-a-judge, fault injection, DSPy, Qwen, statistical testing, CI",
+    feature: "supernova",
   },
   {
     role: "Machine Learning Engineer",
-    company: "VoSyn Technologies",
+    company: "VoSyn Technologies, Toronto",
     dates: "Aug 2025 to May 2026",
     points: [
       "Built an agent that turns a plain-English request into a validated data pipeline run. A 30-minute manual job now takes about 10 seconds, with a 99% success rate after retries.",
       "Added Arabic to a six-language text-to-speech and voice cloning pipeline, and cut the time to first audio from 870 ms to 140 ms.",
       "Fine-tuned Qwen3 8B for English–Chinese translation in 6–8 GB of GPU memory. It beat Google Translate on our held-out subtitle test.",
+      "Converted the Chatterbox voice cloning model to ONNX with a 4-bit language model, and deployed it with Flask and Docker.",
     ],
+    tools: "PyTorch, QLoRA, ONNX, FastPitch, HiFi-GAN, OpenVoice, Flask, Docker",
   },
   {
     role: "Research Assistant",
-    company: "Lakehead University",
+    company: "Lakehead University, Thunder Bay",
     dates: "Mar to Apr 2025",
-    points: ["Street-scene research, published at ICMVA 2025."],
+    points: [
+      "Trained and compared three sizes of SegFormer, a model that labels every pixel of a street scene. The best reached 82.4% mIoU on the CamVid dataset.",
+      "Reused what the model learned on British streets for German ones. Training took 7 epochs instead of 18, and mIoU rose from 52.08% to 53.42%.",
+      "Added confidence heatmaps and Grad-CAM to show where the model is unsure, such as at object edges.",
+      "First author of the resulting ICMVA 2025 paper and a follow-up preprint.",
+    ],
+    tools: "PyTorch, SegFormer, transfer learning, Grad-CAM",
+    link: { label: "See the research", href: "/research" },
   },
   {
     role: "Software Engineer",
     company: "BusinessNext, Mumbai",
     dates: "Nov 2022 to May 2023",
     points: [
-      "Supported banking systems for HDFC Bank, which serves over 68 million customers. Cut database resource use by 35% and sped up affected queries by up to 90%.",
+      "Supported production systems for HDFC Bank, which serves over 68 million customers, at 99.9% uptime.",
+      "Cut database resource use by 35% through better indexing and fewer repeated queries.",
+      "Built logging and monitoring that cut the team's reported troubleshooting time by 85%.",
     ],
+    tools: "Python, SQL, query optimization, monitoring",
   },
 ];
+
+export const education = {
+  degree: "MSc, Computer Science",
+  school: "Lakehead University, Thunder Bay",
+  dates: "Sep 2023 to May 2025",
+  grade: "Graduated with 90.33%.",
+  topics:
+    "Coursework included machine learning, pattern recognition, computer vision, AI for autonomous systems and computer networks.",
+};
 
 export const papers = [
   {

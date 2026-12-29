@@ -75,7 +75,7 @@ export default async function CasePage({ params }: Props) {
         </section>
       </div>
 
-      <p className="mt-12 text-muted">Next project</p>
+      <p className="mt-12 text-muted">Read next</p>
       <Link href={`/work/${next.slug}`} className="group mt-1 inline-block">
         <span className="font-display text-3xl font-bold tracking-tight transition-colors group-hover:text-blue sm:text-4xl">
           {next.name}

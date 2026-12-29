@@ -7,22 +7,22 @@ const css = (vars: Record<string, string>) => vars as CSSProperties;
 
 function JudgeVisual() {
   return (
-    <InView className="grid h-full content-center gap-4 bg-[#dfe5fb] p-6 sm:p-10">
+    <InView className="@container grid h-full content-center gap-4 bg-[#dfe5fb] p-6 sm:p-8">
       <div className="step rounded-xl bg-card p-5">
         <p className="text-sm text-muted">Asked for Spanish. Got back:</p>
         <p className="mt-1 text-lg font-medium">“The ferry leaves at noon.”</p>
       </div>
       <div className="grid grid-cols-2 gap-4">
-        <div className="step rounded-xl bg-card p-5" style={css({ "--d": ".5s" })}>
+        <div className="step rounded-xl bg-card p-4 @sm:p-5" style={css({ "--d": ".5s" })}>
           <p className="text-sm text-muted">Judge, before</p>
-          <p className="font-display relative mt-1 inline-block text-4xl font-bold sm:text-6xl">
+          <p className="font-display relative mt-1 inline-block text-3xl font-bold @sm:text-5xl @lg:text-6xl">
             10/10
             <span className="strike absolute top-1/2 -left-1 h-1.5 w-[108%] rounded-full bg-red" />
           </p>
         </div>
-        <div className="step rounded-xl bg-ink p-5 text-white" style={css({ "--d": "1.9s" })}>
+        <div className="step rounded-xl bg-ink p-4 @sm:p-5 text-white" style={css({ "--d": "1.9s" })}>
           <p className="text-sm text-night-muted">After the fix</p>
-          <p className="font-display mt-1 text-2xl leading-tight font-bold sm:text-4xl">Caught</p>
+          <p className="font-display mt-1 text-xl leading-tight font-bold @sm:text-3xl @lg:text-4xl">Caught</p>
         </div>
       </div>
     </InView>

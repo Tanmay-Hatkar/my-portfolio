@@ -34,12 +34,12 @@ export default function Hero() {
             works.
           </h1>
           <p className="rise mt-7 max-w-lg text-lg leading-relaxed text-night-muted" style={{ animationDelay: ".12s" }}>
-            I&apos;m Tanmay, an ML engineer and team lead in {personal.location}. I build LLM systems, then plant
+            I&apos;m Tanmay, an ML engineer and team lead at VoSyn in {personal.location}. I build LLM systems, then plant
             errors in them to find out what they miss.
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".22s" }}>
-            <a href="#work" className="btn bg-white text-night">
-              See the work
+            <a href="#experience" className="btn bg-white text-night">
+              See my experience
             </a>
             {hasResume && (
               <a href="/resume.pdf" className={ghost}>

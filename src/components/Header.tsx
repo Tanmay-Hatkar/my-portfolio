@@ -2,9 +2,9 @@ import Link from "next/link";
 import { personal } from "@/lib/data";
 
 const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/research", label: "Research" },
   { href: "/#experience", label: "Experience" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/research", label: "Research" },
   { href: "/#contact", label: "Contact" },
 ];
 
