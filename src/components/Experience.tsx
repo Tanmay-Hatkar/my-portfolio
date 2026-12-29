@@ -10,7 +10,8 @@ export default function Experience() {
         {experience.map((job, i) => (
           <article
             key={job.role + job.dates}
-            className="reveal grid items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0"
+            id={job.visual}
+            className="reveal grid scroll-mt-10 items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0"
           >
             <div className={`lg:row-start-1 lg:pt-8 ${i % 2 ? "lg:col-start-2" : "lg:col-start-1"}`}>
               <h3 className="text-2xl leading-tight font-bold sm:text-3xl">{job.role}</h3>

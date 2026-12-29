@@ -1,5 +1,5 @@
-import FaultField from "@/components/FaultField";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import RangeTiles from "@/components/RangeTiles";
 import { personal } from "@/lib/data";
 import { hasResume } from "@/lib/resume";
 
@@ -10,8 +10,8 @@ export default function Hero() {
     <section className="bg-night text-night-text">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-12 pb-16 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-16 lg:pb-24">
         <div>
-          <h1 className="rise text-5xl leading-[1.02] font-bold sm:text-6xl xl:text-7xl">
-            I test whether AI{" "}
+          <h1 className="rise text-[2.75rem] leading-[1.04] font-bold sm:text-6xl">
+            I build AI systems and make sure they{" "}
             <span className="relative inline-block">
               really
               <svg
@@ -31,11 +31,11 @@ export default function Hero() {
                 />
               </svg>
             </span>{" "}
-            works.
+            work.
           </h1>
           <p className="rise mt-7 max-w-lg text-lg leading-relaxed text-night-muted" style={{ animationDelay: ".12s" }}>
-            I&apos;m Tanmay, an ML engineer and team lead at VoSyn in {personal.location}. I build LLM systems, then plant
-            errors in them to find out what they miss.
+            I&apos;m Tanmay, an ML engineer and team lead at VoSyn in {personal.location}. I work on
+            translation, speech, data agents and computer vision, and I ship products of my own.
           </p>
           <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: ".22s" }}>
             <a href="#experience" className="btn bg-white text-night">
@@ -54,7 +54,7 @@ export default function Hero() {
             </a>
           </div>
         </div>
-        <FaultField />
+        <RangeTiles />
       </div>
     </section>
   );
